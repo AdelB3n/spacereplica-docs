@@ -5,14 +5,12 @@ permalink: /dpa/
 ---
 # Data Processing Agreement (DPA) — SpaceReplica for Confluence
 
-> **Draft — pending final publication details.**
-
-**Effective date:** [EFFECTIVE DATE]
+**Effective date:** 2026-12-21
 
 ## 1. Parties and roles
 
 - **Customer (Controller):** the organization that installs the App on its Atlassian Cloud site.
-- **Provider (Processor):** [LEGAL ENTITY NAME], [BUSINESS ADDRESS], contact [BUSINESS EMAIL].
+- **Provider (Processor):** Adel Bentayeb, Grazia Deledda 2, Treviolo, Italy, contact adel@spacereplica.space.
 - Customer is the controller of End-User Data processed through the App. Provider processes End-User Data only on Customer's documented instructions to provide the App, as described in this DPA and the Marketplace listing/docs.
 - Where Customer is not the controller (e.g., a reseller or agent), Customer warrants it has authority to appoint Provider as processor on the controller's behalf.
 
@@ -82,7 +80,7 @@ Provider will notify Customer without undue delay and, where feasible, within **
 
 ## 11. Audits and compliance
 
-Provider will provide reasonable information reasonably requested by Customer to demonstrate compliance with this DPA, including the public security information in the Marketplace Privacy & Security tab and Security Policy at `[SECURITY_URL]`. On-site audits are unavailable because Provider stores no End-User Data on its own systems; any audit must respect Atlassian's platform terms.
+Provider will provide reasonable information reasonably requested by Customer to demonstrate compliance with this DPA, including the public security information in the Marketplace Privacy & Security tab and Security Policy at https://adelb3n.github.io/spacereplica-docs/security/. On-site audits are unavailable because Provider stores no End-User Data on its own systems; any audit must respect Atlassian's platform terms.
 
 ## 12. International transfers
 
@@ -94,7 +92,7 @@ This DPA remains in effect while the App is installed or Provider retains End-Us
 
 ## 14. Order of precedence
 
-This DPA supplements the Privacy Policy at `[PRIVACY_URL]` and the End User Terms. In case of conflict on data protection matters, this DPA prevails; otherwise the End User Terms prevail.
+This DPA supplements the Privacy Policy at https://adelb3n.github.io/spacereplica-docs/privacy/ and the End User Terms. In case of conflict on data protection matters, this DPA prevails; otherwise the End User Terms prevail.
 
 ## Annex A — Technical and organizational measures summary
 

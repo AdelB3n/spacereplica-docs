@@ -20,5 +20,3 @@ Copy a Confluence Cloud space — pages, folders, blog posts, comments, links, a
 ## About SpaceReplica
 
 SpaceReplica for Confluence is a Confluence Cloud app hosted on Atlassian Forge. It runs with the acting user's Confluence permissions, stores job data in Forge Key-Value Store, and sends no data outside Atlassian Cloud.
-
-> **Draft — pending final publication details.** Some fields on the legal pages are still being finalized.

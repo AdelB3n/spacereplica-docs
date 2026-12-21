@@ -5,9 +5,7 @@ permalink: /security/
 ---
 # Security Policy — SpaceReplica for Confluence
 
-> **Draft — pending final publication details.**
-
-**Last updated:** [EFFECTIVE DATE]
+**Last updated:** 2026-12-21
 
 ## Overview
 
@@ -32,7 +30,7 @@ Security fixes are applied to the current production deployment of the app in th
 
 ## Reporting a vulnerability
 
-Please email **[BUSINESS EMAIL]** with:
+Please email **adel@spacereplica.space** with:
 
 - a description of the issue and its potential impact;
 - steps to reproduce (proof-of-concept or screenshots if possible);
@@ -57,7 +55,7 @@ Atlassian Forge provides the underlying hosting, encryption, tenant isolation an
 
 ## Contact
 
-[LEGAL ENTITY NAME]
-Security contact: [BUSINESS EMAIL]
-Policy URL: [SECURITY_URL]
-Effective date: [EFFECTIVE DATE]
+Adel Bentayeb  
+Security contact: adel@spacereplica.space  
+Policy URL: https://adelb3n.github.io/spacereplica-docs/security/  
+Effective date: 2026-12-21

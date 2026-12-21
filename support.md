@@ -6,12 +6,12 @@ permalink: /support/
 
 # Support — SpaceReplica for Confluence
 
-SpaceReplica for Confluence is supported by [LEGAL ENTITY NAME].
+SpaceReplica for Confluence is supported by Adel Bentayeb.
 
 ## Contact
 
-- **Email:** [BUSINESS EMAIL]
-- **Support hours:** [SUPPORT HOURS]
+- **Email:** adel@spacereplica.space
+- **Support hours:** Monday–Friday (all working days; best-effort support)
 - **Support scope:** current version of SpaceReplica for Confluence on Confluence Cloud
 - **Response times:** best-effort; no service-level agreement (SLA) applies unless separately agreed in writing
 
@@ -43,4 +43,4 @@ Include the following non-sensitive details so we can investigate quickly:
 
 ## Security reports
 
-To report a suspected security vulnerability, email [BUSINESS EMAIL] with a description and reproduction steps. Please do not include customer data or credentials. See the [Security Policy](../security/) for scope and how we handle reports.
+To report a suspected security vulnerability, email adel@spacereplica.space with a description and reproduction steps. Please do not include customer data or credentials. See the [Security Policy](../security/) for scope and how we handle reports.

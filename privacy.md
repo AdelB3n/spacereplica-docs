@@ -5,20 +5,18 @@ permalink: /privacy/
 ---
 # Privacy Policy — SpaceReplica for Confluence
 
-> **Draft — pending final publication details.**
-
-**Effective date:** [EFFECTIVE DATE]
+**Effective date:** 2026-12-21
 
 ## 1. Who we are
 
-SpaceReplica for Confluence (the "App") is provided by [LEGAL ENTITY NAME] ("we", "us", "our"), located at [BUSINESS ADDRESS]. You can contact us about privacy at [BUSINESS EMAIL] or through [SUPPORT_URL].
+SpaceReplica for Confluence (the "App") is provided by Adel Bentayeb ("we", "us", "our"), located at Grazia Deledda 2, Treviolo, Italy. You can contact us about privacy at adel@spacereplica.space or through https://adelb3n.github.io/spacereplica-docs/support/.
 
-This Privacy Policy explains how we handle data when you install and use the App on a Confluence Cloud site, and when you visit [WEBSITE URL] or contact support.
+This Privacy Policy explains how we handle data when you install and use the App on a Confluence Cloud site, and when you visit https://adelb3n.github.io/spacereplica-docs/ or contact support.
 
 ## 2. Scope and roles
 
 - The App is a Confluence Cloud app built on Atlassian Forge. It is installed and used within your organization's Atlassian Cloud site.
-- For End-User Data processed through the App, your organization is the **controller** and we act as a **processor** on your instructions, as described in our Data Processing Agreement at [DPA_URL].
+- For End-User Data processed through the App, your organization is the **controller** and we act as a **processor** on your instructions, as described in our Data Processing Agreement at https://adelb3n.github.io/spacereplica-docs/dpa/.
 - Atlassian provides the underlying Forge platform (hosted compute, storage, UI, and product APIs) under your agreement with Atlassian. This policy does not replace Atlassian's own privacy practices.
 
 ## 3. Data the App processes
@@ -72,7 +70,7 @@ The App writes structured Forge logs containing random job IDs, processing stage
 
 - **In-app retention:** Job metadata, manifests, page states, mappings and reports are retained for **30 days** after job creation and then deleted by a daily scheduled cleanup.
 - **Immediate deletion:** A user can delete a job from the App's home screen. Deletion removes the job's app-storage keys and user-index entry; the report is no longer accessible in the App. Templates can be deleted by their owner at any time. Report artifacts delivered to the destination space are separate Confluence content and must be removed in Confluence.
-- **Forge platform retention:** Atlassian's Forge hosted-storage lifecycle applies on uninstall and deletion. As of the date of this draft, Forge documentation states that app storage is soft-deleted on uninstall and retained for Atlassian's recovery window (28 days per Forge's recovery documentation), then destroyed. The App cannot access it after uninstall.
+- **Forge platform retention:** Atlassian's Forge hosted-storage lifecycle applies on uninstall and deletion. As of the effective date, Forge documentation states that app storage is soft-deleted on uninstall and retained for Atlassian's recovery window (28 days per Forge's recovery documentation), then destroyed. The App cannot access it after uninstall.
 - **Support correspondence:** If you email support, we keep the correspondence and any information you choose to send only as long as needed to resolve the request and meet legal obligations, then delete it.
 
 ## 8. Sharing and subprocessors
@@ -80,20 +78,20 @@ The App writes structured Forge logs containing random job IDs, processing stage
 - **Atlassian Forge:** Atlassian hosts the App's compute and storage as part of the Forge platform under your Atlassian agreement. We do not use any other subprocessors or third-party services.
 - **No sale or advertising sharing.**
 - **Legal requirements:** We may disclose information if required by law, but the App stores no data outside Atlassian and we do not receive customer content at our own servers.
-- **Customer support:** If we use an email provider to operate [BUSINESS EMAIL], we will name it in our DPA/subprocessor list before listing; choose a provider compatible with your obligations.
+- **Customer support:** If you contact us at adel@spacereplica.space, we use your correspondence only to respond to your request and meet legal obligations.
 
 ## 9. Your rights
 
-Depending on your jurisdiction (including the GDPR and CCPA/CPRA where applicable), individuals may have rights to access, correct, delete, restrict or object to processing, portability, and non-discrimination. Because the App processes data inside your organization's Atlassian site, most requests should be directed to your organization (the controller). You can also contact us at [BUSINESS EMAIL], and we will assist your organization and exercise your rights as required by law. You have the right to lodge a complaint with your local data protection authority.
+Depending on your jurisdiction (including the GDPR and CCPA/CPRA where applicable), individuals may have rights to access, correct, delete, restrict or object to processing, portability, and non-discrimination. Because the App processes data inside your organization's Atlassian site, most requests should be directed to your organization (the controller). You can also contact us at adel@spacereplica.space, and we will assist your organization and exercise your rights as required by law. You have the right to lodge a complaint with your local data protection authority.
 
 ## 10. International transfers
 
-The App does not transfer End-User Data outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. Our DPA at [DPA_URL] covers any processor obligations.
+The App does not transfer End-User Data outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. Our DPA at https://adelb3n.github.io/spacereplica-docs/dpa/ covers any processor obligations.
 
 ## 11. Cookies and analytics
 
 - The App does not use cookies, tracking pixels, third-party analytics or advertising tech in the App UI.
-- Our website at [WEBSITE URL] is a static informational site hosted at [HOSTING PROVIDER]. The hosting provider may process standard server-log data (such as IP address) to deliver the site; we do not use it to identify you or for marketing. If you add analytics later, update this policy before enabling them.
+- Our website at https://adelb3n.github.io/spacereplica-docs/ is a static informational site hosted on GitHub Pages. GitHub may process standard server-log data (such as IP address) to deliver the site; we do not use it to identify you or for marketing. We do not use analytics.
 
 ## 12. Children
 
@@ -101,12 +99,12 @@ The App is intended for business use in Confluence Cloud and is not directed to 
 
 ## 13. Changes
 
-We may update this Privacy Policy from time to time. We will post the updated version at [PRIVACY_URL] with a new effective date. Material changes will be communicated as required by law or our agreement with your organization.
+We may update this Privacy Policy from time to time. We will post the updated version at https://adelb3n.github.io/spacereplica-docs/privacy/ with a new effective date. Material changes will be communicated as required by law or our agreement with your organization.
 
 ## 14. Contact
 
-[LEGAL ENTITY NAME]
-[BUSINESS ADDRESS]
-Email: [BUSINESS EMAIL]
-Support: [SUPPORT_URL]
-Data Protection contact: [BUSINESS EMAIL]
+Adel Bentayeb  
+Grazia Deledda 2, Treviolo, Italy  
+Email: adel@spacereplica.space  
+Support: https://adelb3n.github.io/spacereplica-docs/support/  
+Data Protection contact: adel@spacereplica.space

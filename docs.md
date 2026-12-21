@@ -181,7 +181,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 - Reports delivered at your request (metadata-only JSON attachment or report page) are stored in your destination Confluence space until you remove them.
 - No external network egress, analytics, LLM, external servers or public web-trigger endpoints.
 - Logs contain only random job IDs, stages, counts and error codes.
-- Full details: Privacy Policy `[PRIVACY_URL]`, DPA `[DPA_URL]`, Security Policy `[SECURITY_URL]`.
+- Full details: Privacy Policy https://adelb3n.github.io/spacereplica-docs/privacy/, DPA https://adelb3n.github.io/spacereplica-docs/dpa/, Security Policy https://adelb3n.github.io/spacereplica-docs/security/.
 
 ## 8. Pricing and evaluation
 
@@ -192,10 +192,11 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 
 ## 9. Support
 
-- Documentation: `[DOCS_URL]`
-- Support: `[SUPPORT_URL]` · `[BUSINESS EMAIL]`
+- Documentation: https://adelb3n.github.io/spacereplica-docs/docs/
+- Support: https://adelb3n.github.io/spacereplica-docs/support/ · adel@spacereplica.space
+- Support hours: Monday–Friday (all working days; best-effort support)
 - When contacting support, include the job ID, approximate time, site URL and error message/code shown in the app. Do not send page content or credentials.
-- Provider: `[LEGAL ENTITY NAME]`.
+- Provider: Adel Bentayeb.
 
 ## 10. FAQ
 
@@ -216,11 +217,6 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 **Which Confluence plans are supported?** Confluence Cloud sites where Forge apps can be installed. Check your site's app management policy before installing.
 
 ---
-
-### Placeholder checklist
-
-`[DOCS_URL]`, `[PRIVACY_URL]`, `[DPA_URL]`, `[SECURITY_URL]`, `[SUPPORT_URL]`, `[BUSINESS EMAIL]`, `[LEGAL ENTITY NAME]`.
-
 
 ## Space templates
 
