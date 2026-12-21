@@ -1,0 +1,13 @@
+title: SpaceReplica for Confluence
+description: Public legal documents, product documentation and support for SpaceReplica for Confluence.
+theme: minima
+markdown: kramdown
+permalink: pretty
+show_downloads: false
+header_pages:
+  - docs.md
+  - privacy.md
+  - dpa.md
+  - terms.md
+  - security.md
+  - support.md

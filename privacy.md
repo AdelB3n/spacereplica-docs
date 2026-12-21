@@ -1,0 +1,112 @@
+---
+layout: default
+title: Privacy Policy
+permalink: /privacy/
+---
+# Privacy Policy — SpaceReplica for Confluence
+
+> **Draft — pending final publication details.**
+
+**Effective date:** [EFFECTIVE DATE]
+
+## 1. Who we are
+
+SpaceReplica for Confluence (the "App") is provided by [LEGAL ENTITY NAME] ("we", "us", "our"), located at [BUSINESS ADDRESS]. You can contact us about privacy at [BUSINESS EMAIL] or through [SUPPORT_URL].
+
+This Privacy Policy explains how we handle data when you install and use the App on a Confluence Cloud site, and when you visit [WEBSITE URL] or contact support.
+
+## 2. Scope and roles
+
+- The App is a Confluence Cloud app built on Atlassian Forge. It is installed and used within your organization's Atlassian Cloud site.
+- For End-User Data processed through the App, your organization is the **controller** and we act as a **processor** on your instructions, as described in our Data Processing Agreement at [DPA_URL].
+- Atlassian provides the underlying Forge platform (hosted compute, storage, UI, and product APIs) under your agreement with Atlassian. This policy does not replace Atlassian's own privacy practices.
+
+## 3. Data the App processes
+
+When a user runs a copy job, the App processes the following data from the source and destination Confluence sites:
+
+| Category | Examples | How it is handled |
+|---|---|---|
+| Job owner identifier | Atlassian `accountId` of the user who started the job | Stored in Forge Key-Value Store for job ownership and job history |
+| Space metadata | Space ID, key, name, and destination mode | Stored in job metadata and reports |
+| Page metadata and content | Page IDs, titles, parent/hierarchy information, page storage-format bodies | Metadata, hierarchy, titles and verification results stored in app storage; page bodies processed transiently in Forge function memory to rewrite links and copied to the destination page in your Confluence site |
+| Folder metadata and restrictions | Folder IDs, titles, parent/child relationships, order/position, direct permission principals (user/group IDs) | Metadata and hierarchy stored; restriction principals used only to apply and verify folder restrictions and are not stored in reports or logs; counts/state stored |
+| Blog metadata and content | Blog post IDs, titles, storage-format bodies, created dates, labels, attachments and restrictions | Body/labels/attachments processed like pages; metadata, created dates and verification results stored in job state and reports; author becomes the acting user and this is disclosed in the UI/report |
+| Comments | Footer and inline comment text and reply relationships (the API may also return author/date metadata, which the app ignores) | Comment text and thread structure processed transiently to create destination footer comments; original authors/timestamps are not copied or stored; comments are attributed to the acting user; inline comments are converted to footer comments with a fixed conversion note because anchors cannot be recreated; comment IDs/reply mappings/status/counts stored in job state/reports |
+| Labels | Global label names used on copied pages, folders and blog posts | Processed to copy labels; label counts/results stored in job state and reports |
+| Attachments | Attachment titles, sizes, media types and bytes | Metadata and copy status stored; attachment bytes processed transiently in Forge function memory to copy between pages in your Confluence site; not stored in app storage |
+| Page restrictions | Direct read/update permission principals (user/group IDs) for copied pages | Used to apply page permissions and to verify counts; principal identifiers are not stored in app storage; counts/states are stored |
+| Space permission summaries and RBAC role assignments | Counts by principal type and operation; RBAC role IDs and principal IDs read for role-assignment copy when enabled | Summary counts stored in reports for the manual checklist; RBAC principal IDs used only for role assignment writes/verification and not stored in reports or logs; role/principal counts and verification status stored |
+| Copy preview metadata | Page/folder/blog titles and tree, global label names, attachment titles/sizes, predicted unresolved-reference snippets, selection/re-parenting/folder/blog counts | Stored in Forge Key-Value Store for up to 30 days (no page bodies); used to show the dry-run preview before copying |
+| Space templates | Template name, source space reference, destination mode/parent, variable definitions/options/defaults, space name/key patterns and copy option flags, owner account ID | Stored in Forge Key-Value Store per owner (maximum 50 per owner) until the owner deletes the template; no page content or variable run values beyond saved defaults are stored |
+| Delivered verification reports | Metadata-only report JSON attached to the destination homepage, or a metadata-only report page created under the destination homepage | Created only when the owner explicitly clicks a delivery action; stored in the customer's own Confluence destination space and remains until manually removed (app retention/deletion does not remove delivered artifacts) |
+| Diagnostics | Job ID, stage, counts, error codes | Stored in job metadata and written to Forge logs (see §6) |
+
+The App does **not** collect email addresses, names, avatars, passwords, payment card data, or marketing/analytics identifiers, and it does not use AI/LLM services.
+
+## 4. How we use data
+
+We process data only to:
+
+1. Copy the selected Confluence space (pages, folders, blog posts, comments, hierarchy, labels, attachments, page/folder/blog restrictions, optional RBAC role assignments and rewritten internal links) as requested by the user, including showing a dry-run preview and, when the user confirms, deleting only destination pages, folders, blog posts and comments the job itself created (undo never deletes spaces, delivered report artifacts or pre-existing content);
+2. Produce progress, verification reports and job history for the user who created the job;
+3. Enforce job ownership and license status;
+4. Diagnose failures using counts, stage names, job IDs and error codes;
+5. Maintain security and prevent abuse (e.g., page and attachment limits, rate limiting, retries);
+6. Provide support when you contact us.
+
+We do **not** sell data, use it for advertising, use it to train AI models, or share it with third parties for their own purposes.
+
+## 5. Storage, location and security
+
+- **Forge-hosted storage:** App data is stored in Atlassian Forge Key-Value Store, which is provisioned in your site's Atlassian app partition and is data-residency-enabled. Atlassian pins data to the host app's residency location and moves it with the host app when migrated.
+- **No external egress:** The App has no external network access, no remote backend, no external storage and no external analytics.
+- **Security measures:** calls run as the acting Confluence user; job access is restricted to the owner; input validation and size/limit guards are applied; logs omit page titles and content; errors are sanitized; production dependency audit is clean.
+- **Encryption:** Atlassian Forge provides encryption in transit and at rest for Forge-hosted storage and functions. We do not store App data outside Atlassian.
+
+## 6. Logging
+
+The App writes structured Forge logs containing random job IDs, processing stages, item counts and error codes. It does **not** log page titles, page IDs, page content, attachment names/content, space names, user account IDs or email addresses. Forge log retention is controlled by Atlassian's platform settings.
+
+## 7. Retention and deletion
+
+- **In-app retention:** Job metadata, manifests, page states, mappings and reports are retained for **30 days** after job creation and then deleted by a daily scheduled cleanup.
+- **Immediate deletion:** A user can delete a job from the App's home screen. Deletion removes the job's app-storage keys and user-index entry; the report is no longer accessible in the App. Templates can be deleted by their owner at any time. Report artifacts delivered to the destination space are separate Confluence content and must be removed in Confluence.
+- **Forge platform retention:** Atlassian's Forge hosted-storage lifecycle applies on uninstall and deletion. As of the date of this draft, Forge documentation states that app storage is soft-deleted on uninstall and retained for Atlassian's recovery window (28 days per Forge's recovery documentation), then destroyed. The App cannot access it after uninstall.
+- **Support correspondence:** If you email support, we keep the correspondence and any information you choose to send only as long as needed to resolve the request and meet legal obligations, then delete it.
+
+## 8. Sharing and subprocessors
+
+- **Atlassian Forge:** Atlassian hosts the App's compute and storage as part of the Forge platform under your Atlassian agreement. We do not use any other subprocessors or third-party services.
+- **No sale or advertising sharing.**
+- **Legal requirements:** We may disclose information if required by law, but the App stores no data outside Atlassian and we do not receive customer content at our own servers.
+- **Customer support:** If we use an email provider to operate [BUSINESS EMAIL], we will name it in our DPA/subprocessor list before listing; choose a provider compatible with your obligations.
+
+## 9. Your rights
+
+Depending on your jurisdiction (including the GDPR and CCPA/CPRA where applicable), individuals may have rights to access, correct, delete, restrict or object to processing, portability, and non-discrimination. Because the App processes data inside your organization's Atlassian site, most requests should be directed to your organization (the controller). You can also contact us at [BUSINESS EMAIL], and we will assist your organization and exercise your rights as required by law. You have the right to lodge a complaint with your local data protection authority.
+
+## 10. International transfers
+
+The App does not transfer End-User Data outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. Our DPA at [DPA_URL] covers any processor obligations.
+
+## 11. Cookies and analytics
+
+- The App does not use cookies, tracking pixels, third-party analytics or advertising tech in the App UI.
+- Our website at [WEBSITE URL] is a static informational site hosted at [HOSTING PROVIDER]. The hosting provider may process standard server-log data (such as IP address) to deliver the site; we do not use it to identify you or for marketing. If you add analytics later, update this policy before enabling them.
+
+## 12. Children
+
+The App is intended for business use in Confluence Cloud and is not directed to children under 16. We do not knowingly collect children's data.
+
+## 13. Changes
+
+We may update this Privacy Policy from time to time. We will post the updated version at [PRIVACY_URL] with a new effective date. Material changes will be communicated as required by law or our agreement with your organization.
+
+## 14. Contact
+
+[LEGAL ENTITY NAME]
+[BUSINESS ADDRESS]
+Email: [BUSINESS EMAIL]
+Support: [SUPPORT_URL]
+Data Protection contact: [BUSINESS EMAIL]

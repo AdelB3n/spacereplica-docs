@@ -1,0 +1,46 @@
+---
+layout: default
+title: Support
+permalink: /support/
+---
+
+# Support — SpaceReplica for Confluence
+
+SpaceReplica for Confluence is supported by [LEGAL ENTITY NAME].
+
+## Contact
+
+- **Email:** [BUSINESS EMAIL]
+- **Support hours:** [SUPPORT HOURS]
+- **Support scope:** current version of SpaceReplica for Confluence on Confluence Cloud
+- **Response times:** best-effort; no service-level agreement (SLA) applies unless separately agreed in writing
+
+## Before you contact support
+
+Include the following non-sensitive details so we can investigate quickly:
+
+- The job ID shown in the app
+- Approximate date/time of the job and the destination space key
+- The error code/message shown in the app
+- What you expected to happen and what happened instead
+
+**Do not send page content, attachments, passwords, API tokens, personal access tokens or other credentials.** Never paste credentials into support messages or public issues.
+
+## Common issues
+
+- **Copy failed partway through:** open the job report in the app; use **Retry failed** to resume from the saved checkpoint without duplicating created pages.
+- **Attachment skipped:** attachments over the configured cap (default 25 MB) are skipped and listed in the report. Raise the cap in the copy options if needed (up to 100 MB) or copy that attachment manually.
+- **Restriction failed:** pages whose restrictions cannot be applied and verified fail closed (content is not copied to the destination page). Review the report and retry or adjust permissions.
+- **Undo:** **Undo created pages** deletes only destination pages, folders, blog posts and comments the job created; spaces, pre-existing/adopted content, the destination homepage and delivered report artifacts are never deleted. Large undos run in batches and can be resumed with **Resume undo**.
+
+## Product documentation and policies
+
+- [Product documentation](../docs/)
+- [Privacy Policy](../privacy/)
+- [Data Processing Agreement](../dpa/)
+- [End User Terms](../terms/)
+- [Security Policy](../security/)
+
+## Security reports
+
+To report a suspected security vulnerability, email [BUSINESS EMAIL] with a description and reproduction steps. Please do not include customer data or credentials. See the [Security Policy](../security/) for scope and how we handle reports.

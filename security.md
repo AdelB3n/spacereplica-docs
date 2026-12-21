@@ -1,0 +1,63 @@
+---
+layout: default
+title: Security Policy
+permalink: /security/
+---
+# Security Policy — SpaceReplica for Confluence
+
+> **Draft — pending final publication details.**
+
+**Last updated:** [EFFECTIVE DATE]
+
+## Overview
+
+SpaceReplica for Confluence is a Confluence Cloud app built on Atlassian Forge. It copies a Confluence Cloud space into a destination space and produces a verification report. This policy explains how we handle security and how to report vulnerabilities.
+
+## Architecture and data handling
+
+- **Hosting:** Forge functions, Forge Key-Value Store, native Forge UI, async events queue and a daily scheduled trigger. No external servers, remote backend, containers, LLM, analytics, or public web-trigger endpoints.
+- **No egress:** the manifest declares no external fetch permissions, no remotes and no external OAuth providers. End-User Data stays inside Atlassian Cloud and Forge-hosted storage.
+- **Authentication and authorization:** Confluence API calls run as the acting user (`api.asUser()`) using offline user impersonation, so Confluence permissions apply. Job operations verify the job owner's Atlassian account ID. The background consumer loads the stored job owner and refuses jobs without a valid owner. Paid-app license state is checked in resolvers and the worker.
+- **Scopes:** twenty least-privilege scopes — `storage:app`, space/page/folder/blog/attachment/label read/write scopes, hierarchical-content read, comment read/write/delete, space.permission read/write (RBAC role assignments, gated behind a disabled-by-default opt-in), and delete scopes for confirmed undo of only job-created pages, folders, blog posts and comments; no admin, Jira, email, or user-management scopes.
+- **Data minimization:** page bodies and attachment bytes are processed transiently in Forge function memory; app storage holds job metadata, hierarchy, mappings, copy preview metadata, counts, saved space templates (owned per user, no page bodies) and verification reports for 30 days; a metadata-only report delivered at the owner's request is written to the destination space until manually removed. Logs contain only random job IDs, stage names, counts and error codes.
+- **Input and transport controls:** strict validation of IDs/inputs; 500-page limit (largest live-tested scale); configurable attachment cap; download host/path allowlisting (`https://*.atlassian.net`, `/wiki/` or `/rest/`); multipart filename sanitization; bounded retries with backoff; sanitized errors that never expose API response bodies.
+- **Retention and deletion:** jobs, previews and reports auto-purge after 30 days via a daily scheduled trigger; users can delete a job immediately from the app. Undo deletes only destination pages, folders, blog posts and comments mapped as created by that job (`createdByJob: true`) after two-step confirmation, comments before content and deepest-first; it never deletes spaces, pre-existing/adopted content, the destination homepage, delivered report artifacts, or ancestors with retained descendants. Forge's hosted-storage lifecycle applies on uninstall.
+- **Dependencies:** runtime dependencies are pinned; production dependency audit (`npm audit --omit=dev`) is run in CI and reported 0 vulnerabilities at the 2026-12-21 build. Dev-only CLI tooling advisories are tracked separately and are not part of the deployed app.
+
+For full details see the Marketplace Privacy & Security tab and the Privacy Policy.
+
+## Supported versions
+
+Security fixes are applied to the current production deployment of the app in the Forge production environment. Because Forge apps are hosted and updated centrally, there are no customer-managed versions to patch; customers receive fixes after we deploy a new production version. We aim to fix confirmed vulnerabilities according to the Marketplace Security Bug Fix Policy.
+
+## Reporting a vulnerability
+
+Please email **[BUSINESS EMAIL]** with:
+
+- a description of the issue and its potential impact;
+- steps to reproduce (proof-of-concept or screenshots if possible);
+- the Confluence site/app version and approximate time;
+- whether you want public credit and a contact method.
+
+Do not include customer data, secrets, or active exploitation of other customers' sites. Please give us a reasonable opportunity to investigate and fix the issue before public disclosure. We will acknowledge receipt on a best-effort basis and keep you updated on remediation.
+
+We do not currently operate a paid bug bounty program; report handling is best effort. We may refer platform-level issues to Atlassian's security process where appropriate.
+
+## Incident response
+
+If we become aware of a security incident affecting the app, we will:
+
+1. Contain and investigate the issue, and deploy a fix or roll back through Forge where needed;
+2. Notify Atlassian and affected customers as required by applicable law and the Marketplace Partner Agreement (we aim to notify affected customers without undue delay and, where feasible, within 72 hours of becoming aware of a personal data breach);
+3. Provide available information about the incident and remediation steps.
+
+## Compliance and certifications
+
+Atlassian Forge provides the underlying hosting, encryption, tenant isolation and data residency capabilities under Atlassian's security program. We do not currently hold separate SOC 2, ISO 27001 or other certifications for the app. We do not claim Atlassian's certifications as our own.
+
+## Contact
+
+[LEGAL ENTITY NAME]
+Security contact: [BUSINESS EMAIL]
+Policy URL: [SECURITY_URL]
+Effective date: [EFFECTIVE DATE]
