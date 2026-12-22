@@ -64,7 +64,7 @@ You cannot copy a space into itself (same space ID is rejected).
 
 All options are enabled by default:
 
-- **Copy attachments** — copies attachments up to the attachment size cap (default 25 MB; configurable 1–100 MB) for pages and blog posts. Larger attachments are skipped and reported.
+- **Copy attachments** — copies attachments up to 25 MB each (current version only) on pages and blog posts. Larger attachments are skipped and reported.
 - **Copy labels** — copies global labels. Personal labels are skipped and counted.
 - **Copy page restrictions** — copies restriction state (open / edit-restricted / view-restricted) and direct read/update permissions for pages, folders and blog posts, then reads them back and verifies them. View restrictions inherit to child pages; edit restrictions do not. With this option enabled, an item whose restrictions cannot be applied or verified is **not** filled with source content (it remains a placeholder and is reported as `restrictions: failed`). With this option disabled, pages with view restrictions (including inherited) are skipped rather than copied open. If an edit restriction excludes the acting owner from update, content is still copied and the exact source restriction set is applied after content (using Confluence's allow-self-lockout override).
 - **Rewrite internal links** — rewrites same-space links to destination pages (including blog post links when mappable).
@@ -140,14 +140,14 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 - **Attachment version history** — only the current version is copied.
 - **Raw text mentions** of the source space key (never rewritten).
 - **External link validation** — external URLs and anchors are left untouched; the app has no external egress.
-- **Attachments over the configured cap** — skipped and reported; raise the cap (up to 100 MB) and rerun/retry if needed.
+- **Attachments over 25 MB** — skipped and reported as `ATTACHMENT_TOO_LARGE`; copy larger files manually in Confluence.
 - **Space themes, icons and space-level templates** — saved SpaceReplica templates are app-side reusable definitions, not Confluence space templates.
 
 ### Known limits
 
 - Up to 500 pages per job (largest scale verified through the UI with independent REST comparison).
 - Evaluation/trial licenses: up to 25 pages per job. Subscribe to copy larger spaces.
-- Attachment cap 1–100 MB (default 25 MB). Attachment bytes are processed in memory within Forge function limits.
+- Attachment size cap: 25 MB per file. Attachment bytes are processed in memory within Forge function limits.
 - Very large pages or spaces may take time; work is chunked across background invocations (300s function timeout, 210s soft budget per chunk).
 - Source-space URLs that cannot be mapped (e.g., blog posts, unknown pages, source space settings) are listed as unresolved rather than guessed.
 - Confluence's v2 page-permission API allows up to 500 direct permission entries per page; pages above that are reported as failed and not copied with source content.
@@ -164,7 +164,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 | 403 / permission error | You need view permission on the source, create-page permission in destination (or create-space permission for a new space), and the app must be installed with its scopes approved. Ask a Confluence admin to check app access. |
 | Job stalled / timed out | The job status shows timed out or stopped responding. Use **Retry failed** to resume from the saved checkpoint. If it fails again, check Forge logs for error codes and contact support with the job ID and approximate time (do not send page content). |
 | Restriction failed | Check the per-page issue message. A principal may be deactivated or no longer exist, the source may have more than 500 direct permission entries, or the acting user may lack permission to set restrictions. The page keeps only its placeholder and no source body was copied; fix the restriction or retry. |
-| Attachment skipped | File exceeds attachment size cap. Increase the cap if under 100 MB and retry, or copy the file manually. |
+| Attachment skipped | File exceeds the 25 MB attachment size cap. Copy the file manually in Confluence; smaller files can be retried. |
 | Link unresolved | The link target is missing/ambiguous, is a source-space URL that cannot be mapped, or points to content that was not copied. Open the page and fix the listed reference. |
 | Space permissions wrong | Expected: classic space permissions are not copied. Use the report checklist and set them in both spaces' Space settings → Permissions; on RBAC venues, opt in to space-role copy only if the acting user can manage roles and verify the reported result. |
 | Template placeholders not substituted | Check the variable is defined and supplied/defaulted; unresolved placeholders remain unchanged and are reported as warnings. Macro parameters and link targets are protected unless you explicitly enable and confirm those options. |

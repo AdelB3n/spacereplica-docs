@@ -43,7 +43,7 @@ Provider ensures that personnel authorized to process End-User Data are bound by
 
 - Job metadata, manifests, states, mappings and reports are retained for **30 days** after job creation and deleted by a daily scheduled trigger.
 - A user may delete a job immediately from the App; deletion removes the job's app-storage keys and report access.
-- On uninstall, Atlassian's Forge hosted-storage lifecycle governs: Forge storage is soft-deleted and retained for Atlassian's recovery window (currently documented as 28 days from uninstall for recovery requests; verify current Atlassian documentation at signing), then destroyed. The App cannot access it after uninstall.
+- On uninstall, Atlassian's Forge hosted-storage lifecycle governs: Forge storage is soft-deleted and retained for Atlassian's recovery window (currently documented as 28 days from uninstall for recovery requests), then destroyed. The App cannot access it after uninstall.
 - Page bodies, comment text and attachment bytes are processed transiently in Forge function memory and are not persisted in app storage; copies live in Customer's Confluence destination space under Customer's control. A metadata-only report delivered at the owner's request (JSON attachment or report page) and any templates saved by the owner remain in app storage until the owner deletes them (templates) or in the destination space until manually removed (delivered report artifacts).
 - Upon Customer's written request, Provider will use reasonable efforts to delete any support correspondence containing End-User Data, unless retention is required by law.
 
@@ -54,7 +54,7 @@ Taking into account the nature of the data and risks, Provider implements:
 1. **Forge-hosted processing and storage** in Atlassian's environment; no external network egress, no remote backend, no external analytics or subprocessors, and no public web-trigger endpoints.
 2. **Access control:** Confluence calls run as the acting user via `api.asUser()` with offline user impersonation; resolvers use the invoking user and the background worker loads the stored job owner (refusing jobs without a valid owner). Job access is restricted to the job owner; paid license state is checked in resolvers and worker.
 3. **Least-privilege scopes:** twenty Confluence/storage scopes: page/attachment/label/space scopes, folder read/write/delete, hierarchical-content read, comment read/write/delete, and RBAC space.permission read/write for optional masked role-assignment copy; no admin, email, Jira or user-management scopes; no egress.
-4. **Input validation and limits:** 500 pages per job (largest live-tested scale); attachment size cap (default 25 MB, max 100 MB); report pagination cap; host/path validation for attachment downloads; filename sanitization for multipart upload; request payload validation.
+4. **Input validation and limits:** 500 pages per job (largest live-tested scale); 25 MB attachment size cap; report pagination cap; host/path validation for attachment downloads; filename sanitization for multipart upload; request payload validation.
 5. **Logging:** structured logs contain random job IDs, stages, counts and error codes only; no page titles, content, account IDs or personal data.
 6. **Error handling:** response bodies are never surfaced or logged; retries are bounded with backoff; errors are mapped to safe codes/messages.
 7. **Retention/deletion:** 30-day automatic purge; immediate user deletion; daily scheduled cleanup filtered to licensed apps.

@@ -29,7 +29,7 @@ Include the following non-sensitive details so we can investigate quickly:
 ## Common issues
 
 - **Copy failed partway through:** open the job report in the app; use **Retry failed** to resume from the saved checkpoint without duplicating created pages.
-- **Attachment skipped:** attachments over the configured cap (default 25 MB) are skipped and listed in the report. Raise the cap in the copy options if needed (up to 100 MB) or copy that attachment manually.
+- **Attachment skipped:** attachments over 25 MB are skipped and listed in the report (`ATTACHMENT_TOO_LARGE`). Copy larger attachments manually in Confluence.
 - **Restriction failed:** pages whose restrictions cannot be applied and verified fail closed (content is not copied to the destination page). Review the report and retry or adjust permissions.
 - **Undo:** **Undo created pages** deletes only destination pages, folders, blog posts and comments the job created; spaces, pre-existing/adopted content, the destination homepage and delivered report artifacts are never deleted. Large undos run in batches and can be resumed with **Resume undo**.
 
