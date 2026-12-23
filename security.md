@@ -5,7 +5,7 @@ permalink: /security/
 ---
 # Security Policy — SpaceReplica for Confluence
 
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-23
 
 ## Overview
 
@@ -13,13 +13,13 @@ SpaceReplica for Confluence is a Confluence Cloud app built on Atlassian Forge. 
 
 ## Architecture and data handling
 
-- **Hosting:** Forge functions, Forge Key-Value Store, native Forge UI, async events queue and a daily scheduled trigger. No external servers, remote backend, containers, LLM, analytics, or public web-trigger endpoints.
+- **Hosting:** Forge functions, Forge Key-Value Store, a Confluence app-property usage ledger, native Forge UI, async events queue and a daily scheduled trigger. No external servers, remote backend, containers, LLM, analytics, or public web-trigger endpoints.
 - **Limited external egress:** the only external request is Paddle's license-verification API for paid-license activation, carrying the checkout email/subscription data needed to verify a Pro license; no Confluence End-User Data, page content, attachment bytes or space content is sent. No remotes or external OAuth providers. End-User Data stays inside Atlassian Cloud and Forge-hosted storage.
 - **Authentication and authorization:** Confluence API calls run as the acting user (`api.asUser()`) using offline user impersonation, so Confluence permissions apply. Job operations verify the job owner's Atlassian account ID. The background consumer loads the stored job owner and refuses jobs without a valid owner. Paid-app license state is checked in resolvers and the worker.
-- **Scopes:** twenty least-privilege scopes — `storage:app`, space/page/folder/attachment/label read/write scopes (blog posts use page scopes), hierarchical-content read, comment read/write/delete, space.permission read/write (RBAC role assignments, gated behind a disabled-by-default opt-in), and delete scopes for confirmed undo of only job-created pages, folders, blog posts and comments; no admin, Jira, email, or user-management scopes.
-- **Data minimization:** page bodies and attachment bytes are processed transiently in Forge function memory; app storage holds job metadata, hierarchy, mappings, copy preview metadata, counts, saved space templates (owned per user, no page bodies) and verification reports for 30 days; a metadata-only report delivered at the owner's request is written to the destination space until manually removed. Logs contain only random job IDs, stage names, counts and error codes.
-- **Input and transport controls:** strict validation of IDs/inputs; 500-page limit (largest live-tested scale); 25 MB attachment size cap; download host/path allowlisting (`https://*.atlassian.net`, `/wiki/` or `/rest/`); multipart filename sanitization; bounded retries with backoff; sanitized errors that never expose API response bodies.
-- **Retention and deletion:** jobs, previews and reports auto-purge after 30 days via a daily scheduled trigger; users can delete a job immediately from the app. Undo deletes only destination pages, folders, blog posts and comments mapped as created by that job (`createdByJob: true`) after two-step confirmation, comments before content and deepest-first; it never deletes spaces, pre-existing/adopted content, the destination homepage, delivered report artifacts, or ancestors with retained descendants. Forge's hosted-storage lifecycle applies on uninstall.
+- **Scopes:** twenty-two least-privilege scopes — `storage:app`, Confluence app-data read/write (site trial/preview/monthly usage ledger), space/page/folder/attachment/label read/write scopes (blog posts use page scopes), hierarchical-content read, comment read/write/delete, space.permission read/write (RBAC role assignments, gated behind a disabled-by-default opt-in), and delete scopes for confirmed undo of only job-created pages, folders, blog posts and comments; no admin, Jira, email, or user-management scopes.
+- **Data minimization:** page bodies and attachment bytes are processed transiently in Forge function memory; app storage holds job metadata, hierarchy, mappings, copy preview metadata, counts, saved space templates (owned per user, no page bodies) and verification reports for 30 days; a metadata-only report delivered at the owner's request is written to the destination space until manually removed. A small Confluence app property (`spacereplica.site-usage.v1`) holds only trial status/random job ID, preview count, monthly page count, month and timestamps for site limit enforcement (no page content, titles, user identifiers or emails). Logs contain only random job IDs, stage names, counts and error codes.
+- **Input and transport controls:** strict validation of IDs/inputs; 500-page per-copy limit (largest live-tested scale); one 25-page free trial per site, 5 free previews per site, 2,000 Pro pages per site per UTC month; operator pause switch for trials/all copies; 25 MB attachment size cap; download host/path allowlisting (`https://*.atlassian.net`, `/wiki/` or `/rest/`); multipart filename sanitization; bounded retries with backoff; sanitized errors that never expose API response bodies.
+- **Retention and deletion:** jobs, previews and reports auto-purge after 30 days via a daily scheduled trigger; users can delete a job immediately from the app. Undo deletes only destination pages, folders, blog posts and comments mapped as created by that job (`createdByJob: true`) after two-step confirmation, comments before content and deepest-first; it never deletes spaces, pre-existing/adopted content, the destination homepage, delivered report artifacts, or ancestors with retained descendants. Forge's hosted-storage lifecycle applies on uninstall for job/preview/template/report data; the small site-usage ledger is deliberately retained in the Confluence site across uninstall/reinstall so limits cannot be reset.
 - **Dependencies:** runtime dependencies are pinned; production dependency audit (`npm audit --omit=dev`) is run in CI and reported 0 vulnerabilities at the 2026-12-21 build. Dev-only CLI tooling advisories are tracked separately and are not part of the deployed app.
 
 For full details see the Marketplace Privacy & Security tab and the Privacy Policy.
@@ -58,4 +58,4 @@ Atlassian Forge provides the underlying hosting, encryption, tenant isolation an
 Adel Bentayeb  
 Security contact: adel@spacereplica.space  
 Policy URL: https://adelb3n.github.io/spacereplica-docs/security/  
-Effective date: 2026-12-21
+Effective date: 2026-12-23

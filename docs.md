@@ -21,7 +21,10 @@ SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge
 - Confluence Cloud site with SpaceReplica installed.
 - To copy: you need permission to view the source space and permission to create pages in the destination (or create a space if using the new-private-space option).
 - To use an existing destination space: you need access to that space and knowledge of whether you can create pages there. The optional parent page must belong to the destination space.
-- The free tier allows preview and copy jobs up to **25 pages per job**. A Pro annual license ($99/year per Confluence site) unlocks jobs up to **500 pages** and is activated with the email address from your Paddle receipt. If a Pro license is required but not active, the app shows a license message and refuses larger jobs.
+- **Free trial:** one free trial copy per Confluence site, up to **25 pages**, including sites with 1–10 users. A failed trial can be retried from **Recent jobs**; retrying does not grant another trial or extra pages. The trial is one per site and is not reset by uninstalling/reinstalling the app.
+- **Free previews:** **5 copy-plan previews per Confluence site in total**. Starting a preview consumes one; Pro includes unlimited previews.
+- **Pro:** $99/year per Confluence site, activated with the email address from your Paddle receipt. Pro allows up to **500 pages per copy** and **2,000 copied pages per site per calendar month (UTC)** across all Pro copies on that site. The monthly limit resets on the first day of the next month (UTC).
+- **When a limit is reached:** the app shows a clear message with links to upgrade to Pro or contact support. Trials or copies may also be paused temporarily for maintenance; the app shows a notice instead of starting work.
 
 ## 3. Install and open
 
@@ -35,7 +38,7 @@ SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge
 
 1. Select a source space from the searchable list. Only spaces you can view are listed.
 2. Select **Scan source space** to see an estimated page count, folder-parent count and whether the space is above the preview/page limits.
-3. Pages above 500 are refused with a clear message (500 is the largest scale exercised end-to-end through the UI). Without an active Pro license, jobs are limited to 25 pages per job; preview shows that limit and larger source spaces are refused before a job starts. Spaces above the preview warning threshold show a truncation notice and the exact count is confirmed during indexing.
+3. Pages above 500 are refused with a clear message (500 is the largest scale exercised end-to-end through the UI). Without an active Pro license, the one-time trial is limited to 25 pages; source spaces above 25 pages are refused before a trial job starts, and the preview shows the trial limit. Free previews are limited to 5 per site in total; Pro previews are unlimited. Pro sites also have a 2,000-page monthly allowance across all Pro copies (UTC calendar month); when it is reached, new copies are refused until the next month or until you contact support. Spaces above the preview warning threshold show a truncation notice and the exact count is confirmed during indexing.
 4. **Space templates** on the home screen let you save a source space reference, variable definitions/options, destination name/key patterns and copy options; preview the full substitution set and run the template later. Templates are per owner (max 50) and store no page content; see the Space templates section below.
 
 ### Step 1b: Select pages and preview (optional but recommended)
@@ -47,7 +50,7 @@ Before copying you can narrow the manifest and preview the copy in detail:
 - **Include labels** — copy only pages carrying at least one listed global label (case-insensitive).
 - **Exclude labels** — remove pages carrying any listed global label.
 
-**Preview copy plan** runs an asynchronous preview job (so large spaces do not hit resolver timeouts) and shows: selected vs readable page count; excluded pages by subtree, label and unreadable count; the selected page tree (BFS order); estimated time (estimate based on 200- and 500-page copies measured on the dev site, about 14 pages/minute; concurrent jobs, attachment downloads and API rate limits can change the duration); attachment count/total bytes and over-cap skips; title collisions; predicted unresolved references; re-parented pages; the selection rules; and the evaluation page limit when applicable.
+**Preview copy plan** runs an asynchronous preview job (so large spaces do not hit resolver timeouts) and shows: selected vs readable page count; excluded pages by subtree, label and unreadable count; the selected page tree (BFS order); estimated time (estimate based on 200- and 500-page copies measured on the dev site, about 14 pages/minute; concurrent jobs, attachment downloads and API rate limits can change the duration); attachment count/total bytes and over-cap skips; title collisions; predicted unresolved references; re-parented pages; the selection rules; and the trial page limit when applicable. Starting a preview on a non-Pro site consumes one of the site's 5 free previews; if the site has no previews left, the app shows an upgrade/contact message instead of starting the preview.
 
 **Re-parenting rule:** if a surviving page’s parent was excluded by selection or unreadable, it moves to its nearest included ancestor; if none exists it becomes a destination root. The report shows the selected/excluded counts, rules and each re-parented page (`Re-parented from … to …`). Pages Confluence does not return to you (because you cannot read them) are never copied or listed by title.
 
@@ -145,8 +148,10 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 
 ### Known limits
 
-- Up to 500 pages per job (largest scale verified through the UI with independent REST comparison).
-- Free tier / inactive Pro license: up to 25 pages per job. Activate Pro ($99/year per Confluence site) to copy up to 500 pages per job.
+- Up to 500 pages per copy (largest scale verified through the UI with independent REST comparison).
+- Free trial: one 25-page trial copy per Confluence site (including sites with 1–10 users); a failed trial can be retried from Recent jobs without granting extra pages. Trial and preview counts are stored in a Confluence app property and are not reset by reinstalling the app or deleting the job.
+- Free previews: 5 copy-plan previews per site in total. Pro includes unlimited previews.
+- Pro monthly allowance: 2,000 copied pages per Confluence site per UTC calendar month across all Pro copies; resets on the first day of the next month (UTC). Pages count when indexing begins; retrying the same copy does not count them again.
 - Attachment size cap: 25 MB per file. Attachment bytes are processed in memory within Forge function limits.
 - Very large pages or spaces may take time; work is chunked across background invocations (300s function timeout, 210s soft budget per chunk).
 - Source-space URLs that cannot be mapped (e.g., blog posts, unknown pages, source space settings) are listed as unresolved rather than guessed.
@@ -159,7 +164,11 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 
 | Symptom | What to check |
 |---|---|
-| "License not active" message | Open **Pricing** and purchase Pro, then activate inside SpaceReplica with the email address from your Paddle receipt. Free jobs remain limited to 25 pages; contact support with your Paddle order ID if activation fails. |
+| "License not active" message | Open **Pricing** and purchase Pro, then activate inside SpaceReplica with the email address from your Paddle receipt. Free jobs remain limited to the one-time 25-page trial; contact support with your Paddle order ID if activation fails. |
+| Free trial limit | The site's one free trial copy has already been used. Retry a failed trial from **Recent jobs** (this does not grant another trial), or upgrade to Pro for 500 pages per copy and 2,000 pages per site per month. Reinstalling the app does not reset the trial. |
+| Preview limit | The site has used all 5 free previews. Upgrade to Pro for unlimited previews or contact support. |
+| Monthly limit | The site has reached its 2,000-page Pro monthly allowance. Wait for the first day of next month (UTC) or contact support if you need a higher limit. |
+| Usage limits unavailable or service paused | The app could not check the site's usage limits or trials/copies are temporarily paused. Try again shortly; if it continues, contact support. |
 | Start copy disabled | Source and destination must be selected/valid; limitations acknowledgement must be checked; new-space key must be valid and unused; existing-space parent must belong to the destination. |
 | 403 / permission error | You need view permission on the source, create-page permission in destination (or create-space permission for a new space), and the app must be installed with its scopes approved. Ask a Confluence admin to check app access. |
 | Job stalled / timed out | The job status shows timed out or stopped responding. Use **Retry failed** to resume from the saved checkpoint. If it fails again, check Forge logs for error codes and contact support with the job ID and approximate time (do not send page content). |
@@ -176,6 +185,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 ## 7. Data, privacy and security
 
 - Job metadata, manifests, mappings, states, copy previews, saved templates (per owner, max 50) and reports are stored in Forge Key-Value Store for 30 days; reports include page/folder/blog titles, counts, issue codes, snippets and RBAC status (previews include titles/tree, labels, attachment sizes, predicted unresolved snippets and no page bodies). Templates contain definitions/options/defaults and no page content.
+- A small site-usage ledger is stored as a Confluence app property (`spacereplica.site-usage.v1`) to enforce the trial, free-preview and Pro monthly limits. It contains a random trial job ID, trial status/pages used/timestamps, previews used, monthly page count/month and an update timestamp; it contains no page content, titles, user identifiers or email addresses. It is intentionally not part of job data: it survives deleting a job and uninstalling/reinstalling the app so limits cannot be reset.
 - Page bodies, comment text and attachment bytes are processed transiently in Forge function memory and are not stored in app storage.
 - Undo deletes only destination pages, folders, blog posts and comments this job created, after a two-step confirmation; spaces, pre-existing/adopted content, the destination homepage and delivered report artifacts are never deleted.
 - Reports delivered at your request (metadata-only JSON attachment or report page) are stored in your destination Confluence space until you remove them.
@@ -185,8 +195,9 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 
 ## 8. Pricing and licensing
 
-- **Free tier:** preview and copy up to 25 pages per job, no license required.
-- **Pro:** $99/year per Confluence site, billed through Paddle as reseller and Merchant of Record. Pro unlocks up to 500 pages per job and all features.
+- **Free:** one free trial copy per Confluence site, up to 25 pages (including sites with 1–10 users), plus 5 free copy-plan previews per site in total. A failed trial can be retried from Recent jobs without granting extra pages. Trial/preview limits are not reset by reinstalling the app.
+- **Pro:** $99/year per Confluence site, billed through Paddle as reseller and Merchant of Record. Pro unlocks up to 500 pages per copy, 2,000 copied pages per site per calendar month (UTC), unlimited previews and all features.
+- When a limit is reached, the app shows a clear message with links to upgrade to Pro or contact support. Trials or copies may be temporarily paused for maintenance; the app shows a notice instead of starting work.
 - Activate Pro inside SpaceReplica using the email address from your Paddle receipt. One Pro license covers one Confluence site; no per-user pricing.
 - Cancel renewal via the subscription-management link in your Paddle receipt or contact support. Refunds follow the [Refund Policy](/spacereplica-docs/refund/) (14-day money-back guarantee for first purchase).
 - See [Pricing](/spacereplica-docs/pricing/) for checkout and [End User Terms](/spacereplica-docs/terms/).
@@ -213,7 +224,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 
 **What happens if a page fails?** The rest of the copy continues; the report shows failed/warning pages and issues; retry adopts existing pages without duplicating them. If page restrictions fail to apply or verify, source body, labels and attachments are not copied (the destination page remains a placeholder).
 
-**How long is my data kept?** Jobs, previews, reports and saved templates are kept in app storage for 30 days or until you delete them immediately; templates are deletable by their owner at any time. Delivered report artifacts remain in your destination space until you remove them. Uninstalling the app follows Atlassian's Forge storage lifecycle.
+**How long is my data kept?** Jobs, previews, reports and saved templates are kept in app storage for 30 days or until you delete them immediately; templates are deletable by their owner at any time. Delivered report artifacts remain in your destination space until you remove them. Uninstalling the app follows Atlassian's Forge storage lifecycle for job/preview/template/report data. The separate site-usage ledger (trial/preview/monthly counters, no page content) is stored as a Confluence app property and deliberately survives uninstall/reinstall so limits cannot be reset.
 
 **Which Confluence plans are supported?** Confluence Cloud sites where Forge apps can be installed. Check your site's app management policy before installing.
 

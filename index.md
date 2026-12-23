@@ -10,7 +10,7 @@ Copy a Confluence Cloud space — pages, folders, blog posts, comments, links, a
 
 ## Get SpaceReplica
 
-- [Pricing](pricing/) — free tier and Pro annual license ($99/year per Confluence site), checkout and activation
+- [Pricing](pricing/) — one-time free trial (25 pages), 5 free previews, Pro annual license ($99/year per Confluence site), checkout and activation
 - [Refund Policy](refund/) — 14-day money-back guarantee and renewal cancellation
 - [Product documentation](docs/) — setup, copy options, what gets copied, limitations and troubleshooting
 - [Privacy Policy](privacy/) — what data the app processes and how it is handled
@@ -25,4 +25,4 @@ Watch the 30-second demo: [SpaceReplica for Confluence on YouTube](https://youtu
 
 ## About SpaceReplica
 
-SpaceReplica for Confluence is a Confluence Cloud app hosted on Atlassian Forge. It runs with the acting user's Confluence permissions, stores job data in Forge Key-Value Store, and sends no data outside Atlassian Cloud.
+SpaceReplica for Confluence is a Confluence Cloud app hosted on Atlassian Forge. It runs with the acting user's Confluence permissions, stores job data in Forge Key-Value Store, stores site usage limits in a Confluence app property, and sends no data outside Atlassian Cloud.
