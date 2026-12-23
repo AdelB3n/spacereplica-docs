@@ -9,7 +9,7 @@ permalink: /privacy/
 
 ## 1. Who we are
 
-SpaceReplica for Confluence (the "App") is provided by Adel Bentayeb ("we", "us", "our"), located at Grazia Deledda 2, Treviolo, Italy. You can contact us about privacy at adel@spacereplica.space or through https://adelb3n.github.io/spacereplica-docs/support/.
+SpaceReplica for Confluence (the "App") is provided by Adel Bentayeb ("we", "us", "our"), located in Algeria. You can contact us about privacy at adel@spacereplica.space or through https://adelb3n.github.io/spacereplica-docs/support/.
 
 This Privacy Policy explains how we handle data when you install and use the App on a Confluence Cloud site, and when you visit https://adelb3n.github.io/spacereplica-docs/ or contact support.
 
@@ -18,6 +18,7 @@ This Privacy Policy explains how we handle data when you install and use the App
 - The App is a Confluence Cloud app built on Atlassian Forge. It is installed and used within your organization's Atlassian Cloud site.
 - For End-User Data processed through the App, your organization is the **controller** and we act as a **processor** on your instructions, as described in our Data Processing Agreement at https://adelb3n.github.io/spacereplica-docs/dpa/.
 - Atlassian provides the underlying Forge platform (hosted compute, storage, UI, and product APIs) under your agreement with Atlassian. This policy does not replace Atlassian's own privacy practices.
+- For paid purchases made through our website, **Paddle.com Market Limited** acts as the reseller and Merchant of Record and handles checkout, payment, invoicing, applicable sales tax/VAT and refunds. Paddle processes payment and billing data under its own privacy policy; we receive the order/subscription identifier, email address, plan and licence status needed to activate and support your licence. The App itself does not receive or store payment-card details.
 
 ## 3. Data the App processes
 
@@ -39,8 +40,9 @@ When a user runs a copy job, the App processes the following data from the sourc
 | Space templates | Template name, source space reference, destination mode/parent, variable definitions/options/defaults, space name/key patterns and copy option flags, owner account ID | Stored in Forge Key-Value Store per owner (maximum 50 per owner) until the owner deletes the template; no page content or variable run values beyond saved defaults are stored |
 | Delivered verification reports | Metadata-only report JSON attached to the destination homepage, or a metadata-only report page created under the destination homepage | Created only when the owner explicitly clicks a delivery action; stored in the customer's own Confluence destination space and remains until manually removed (app retention/deletion does not remove delivered artifacts) |
 | Diagnostics | Job ID, stage, counts, error codes | Stored in job metadata and written to Forge logs (see §6) |
+| Website purchase and licence data (website, not App End-User Data) | Name, email address, billing country/address, Paddle customer/subscription identifiers, plan, payment status and invoices | Collected and processed by Paddle as Merchant of Record under Paddle's privacy policy; we receive the email address, order/subscription identifier and licence status to activate and support the licence and for tax/accounting records. Payment-card details are handled by Paddle and are not received by the App or Provider. |
 
-The App does **not** collect email addresses, names, avatars, passwords, payment card data, or marketing/analytics identifiers, and it does not use AI/LLM services.
+The App does **not** collect email addresses, names, avatars, passwords, payment-card data, or marketing/analytics identifiers from Confluence users, and it does not use AI/LLM services. Website purchase data is separate from App End-User Data and is described above.
 
 ## 4. How we use data
 
@@ -58,7 +60,7 @@ We do **not** sell data, use it for advertising, use it to train AI models, or s
 ## 5. Storage, location and security
 
 - **Forge-hosted storage:** App data is stored in Atlassian Forge Key-Value Store, which is provisioned in your site's Atlassian app partition and is data-residency-enabled. Atlassian pins data to the host app's residency location and moves it with the host app when migrated.
-- **No external egress:** The App has no external network access, no remote backend, no external storage and no external analytics.
+- **Limited external egress:** The App's only external request is to **Paddle's license-verification API** to check a Pro licence using the checkout email/subscription data; no Confluence End-User Data is sent. There is no remote backend, external content storage or external analytics.
 - **Security measures:** calls run as the acting Confluence user; job access is restricted to the owner; input validation and size/limit guards are applied; logs omit page titles and content; errors are sanitized; production dependency audit is clean.
 - **Encryption:** Atlassian Forge provides encryption in transit and at rest for Forge-hosted storage and functions. We do not store App data outside Atlassian.
 
@@ -75,7 +77,8 @@ The App writes structured Forge logs containing random job IDs, processing stage
 
 ## 8. Sharing and subprocessors
 
-- **Atlassian Forge:** Atlassian hosts the App's compute and storage as part of the Forge platform under your Atlassian agreement. We do not use any other subprocessors or third-party services.
+- **Atlassian Forge:** Atlassian hosts the App's compute and storage as part of the Forge platform under your Atlassian agreement.
+- **Paddle (website purchases and licence verification):** Paddle.com Market Limited acts as the reseller and Merchant of Record for paid purchases made through our website and processes checkout, payment, tax and invoicing data as an independent controller under its own privacy policy. The App contacts Paddle's licence API only to verify a Pro licence (email/subscription identifier and plan status); no Confluence End-User Data is sent to Paddle. We do not use any other subprocessors.
 - **No sale or advertising sharing.**
 - **Legal requirements:** We may disclose information if required by law, but the App stores no data outside Atlassian and we do not receive customer content at our own servers.
 - **Customer support:** If you contact us at adel@spacereplica.space, we use your correspondence only to respond to your request and meet legal obligations.
@@ -86,12 +89,13 @@ Depending on your jurisdiction (including the GDPR and CCPA/CPRA where applicabl
 
 ## 10. International transfers
 
-The App does not transfer End-User Data outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. Our DPA at https://adelb3n.github.io/spacereplica-docs/dpa/ covers any processor obligations.
+The App does not transfer End-User Data outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. Website purchase and licence-verification data is processed by Paddle under Paddle's privacy policy and safeguards. Our DPA at https://adelb3n.github.io/spacereplica-docs/dpa/ covers any processor obligations.
 
 ## 11. Cookies and analytics
 
 - The App does not use cookies, tracking pixels, third-party analytics or advertising tech in the App UI.
 - Our website at https://adelb3n.github.io/spacereplica-docs/ is a static informational site hosted on GitHub Pages. GitHub may process standard server-log data (such as IP address) to deliver the site; we do not use it to identify you or for marketing. We do not use analytics.
+- The pricing page loads **Paddle.js** to show prices and open the Paddle checkout for paid purchases. Paddle may set cookies or local storage and process data as described in Paddle's privacy policy and Buyer Terms when you use checkout.
 
 ## 12. Children
 
@@ -104,7 +108,7 @@ We may update this Privacy Policy from time to time. We will post the updated ve
 ## 14. Contact
 
 Adel Bentayeb  
-Grazia Deledda 2, Treviolo, Italy  
+Algeria  
 Email: adel@spacereplica.space  
 Support: https://adelb3n.github.io/spacereplica-docs/support/  
 Data Protection contact: adel@spacereplica.space

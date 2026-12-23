@@ -14,18 +14,18 @@ SpaceReplica for Confluence copies a Confluence Cloud space into:
 
 It copies pages, nested folders with mixed sibling order, blog posts, footer comments/replies (inline comments are converted to footer comments with a note), global labels, attachments (within a size limit), rewritten internal links and page/folder/blog restrictions (state + direct permissions, verified). On RBAC-enabled venues it can optionally copy space role assignments when the acting user can manage roles; classic space permissions remain a manual checklist. It runs a verification pass, produces a per-page report with a read-only macro audit, can export the report as JSON/CSV with a manifest hash and permission checklist, can deliver a metadata-only report artifact to the destination space at your request, and can undo content only this job created (pages, folders, blog posts and comments). Saved space templates let you reuse a source space, variables/options and destination patterns.
 
-SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge-hosted storage, and has no external network egress.
+SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge-hosted storage, and keeps Confluence content inside Atlassian Cloud. For paid-license activation, the app contacts Paddle's license API with the email/subscription data needed to verify your Pro license; page and space content is never sent to Paddle.
 
 ## 2. Requirements and permissions
 
 - Confluence Cloud site with SpaceReplica installed.
 - To copy: you need permission to view the source space and permission to create pages in the destination (or create a space if using the new-private-space option).
 - To use an existing destination space: you need access to that space and knowledge of whether you can create pages there. The optional parent page must belong to the destination space.
-- A paid license or active evaluation is required outside the free 1–10 user tier. If the license is inactive, the app shows a license message and does not start or continue jobs.
+- The free tier allows preview and copy jobs up to **25 pages per job**. A Pro annual license ($99/year per Confluence site) unlocks jobs up to **500 pages** and is activated with the email address from your Paddle receipt. If a Pro license is required but not active, the app shows a license message and refuses larger jobs.
 
 ## 3. Install and open
 
-1. Install SpaceReplica from the Atlassian Marketplace (or install your development build on a test site).
+1. Install SpaceReplica using the Forge installation link for your Confluence site (the site admin approves the app's permissions). The link is available from the [Pricing](/spacereplica-docs/pricing/) page or support if you do not have it.
 2. In Confluence, open **Apps → SpaceReplica** (global page route `/wiki/apps/space-replica`).
 3. The home screen shows **New space copy**, **Refresh**, and your job history for the last 30 days.
 
@@ -35,7 +35,7 @@ SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge
 
 1. Select a source space from the searchable list. Only spaces you can view are listed.
 2. Select **Scan source space** to see an estimated page count, folder-parent count and whether the space is above the preview/page limits.
-3. Pages above 500 are refused with a clear message (500 is the largest scale exercised end-to-end through the UI). During an evaluation/trial license, jobs are limited to 25 pages per job; preview shows that limit and larger source spaces are refused before a job starts. Spaces above the preview warning threshold show a truncation notice and the exact count is confirmed during indexing.
+3. Pages above 500 are refused with a clear message (500 is the largest scale exercised end-to-end through the UI). Without an active Pro license, jobs are limited to 25 pages per job; preview shows that limit and larger source spaces are refused before a job starts. Spaces above the preview warning threshold show a truncation notice and the exact count is confirmed during indexing.
 4. **Space templates** on the home screen let you save a source space reference, variable definitions/options, destination name/key patterns and copy options; preview the full substitution set and run the template later. Templates are per owner (max 50) and store no page content; see the Space templates section below.
 
 ### Step 1b: Select pages and preview (optional but recommended)
@@ -146,7 +146,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 ### Known limits
 
 - Up to 500 pages per job (largest scale verified through the UI with independent REST comparison).
-- Evaluation/trial licenses: up to 25 pages per job. Subscribe to copy larger spaces.
+- Free tier / inactive Pro license: up to 25 pages per job. Activate Pro ($99/year per Confluence site) to copy up to 500 pages per job.
 - Attachment size cap: 25 MB per file. Attachment bytes are processed in memory within Forge function limits.
 - Very large pages or spaces may take time; work is chunked across background invocations (300s function timeout, 210s soft budget per chunk).
 - Source-space URLs that cannot be mapped (e.g., blog posts, unknown pages, source space settings) are listed as unresolved rather than guessed.
@@ -159,7 +159,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 
 | Symptom | What to check |
 |---|---|
-| "License not active" message | Start a trial or subscribe via Confluence → Manage apps; check the installation license state. In development, use `forge install --environment development --license active`. |
+| "License not active" message | Open **Pricing** and purchase Pro, then activate inside SpaceReplica with the email address from your Paddle receipt. Free jobs remain limited to 25 pages; contact support with your Paddle order ID if activation fails. |
 | Start copy disabled | Source and destination must be selected/valid; limitations acknowledgement must be checked; new-space key must be valid and unused; existing-space parent must belong to the destination. |
 | 403 / permission error | You need view permission on the source, create-page permission in destination (or create-space permission for a new space), and the app must be installed with its scopes approved. Ask a Confluence admin to check app access. |
 | Job stalled / timed out | The job status shows timed out or stopped responding. Use **Retry failed** to resume from the saved checkpoint. If it fails again, check Forge logs for error codes and contact support with the job ID and approximate time (do not send page content). |
@@ -179,16 +179,17 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 - Page bodies, comment text and attachment bytes are processed transiently in Forge function memory and are not stored in app storage.
 - Undo deletes only destination pages, folders, blog posts and comments this job created, after a two-step confirmation; spaces, pre-existing/adopted content, the destination homepage and delivered report artifacts are never deleted.
 - Reports delivered at your request (metadata-only JSON attachment or report page) are stored in your destination Confluence space until you remove them.
-- No external network egress, analytics, LLM, external servers or public web-trigger endpoints.
+- No analytics, LLM, external content storage or public web-trigger endpoints. The only external call is Paddle's license-verification API for paid-license activation (email/subscription status only; no Confluence content).
 - Logs contain only random job IDs, stages, counts and error codes.
 - Full details: Privacy Policy https://adelb3n.github.io/spacereplica-docs/privacy/, DPA https://adelb3n.github.io/spacereplica-docs/dpa/, Security Policy https://adelb3n.github.io/spacereplica-docs/security/.
 
-## 8. Pricing and evaluation
+## 8. Pricing and licensing
 
-- Free for Confluence sites with 1–10 users.
-- Paid tiers are billed annually through Atlassian with a 30-day evaluation. Evaluation licenses can copy up to 25 pages per job; subscribed licenses follow the normal 500-page job limit.
-- Prices and tiers are shown on the Marketplace listing.
-- Refunds follow Atlassian Marketplace policy (30-day full refund window).
+- **Free tier:** preview and copy up to 25 pages per job, no license required.
+- **Pro:** $99/year per Confluence site, billed through Paddle as reseller and Merchant of Record. Pro unlocks up to 500 pages per job and all features.
+- Activate Pro inside SpaceReplica using the email address from your Paddle receipt. One Pro license covers one Confluence site; no per-user pricing.
+- Cancel renewal via the subscription-management link in your Paddle receipt or contact support. Refunds follow the [Refund Policy](/spacereplica-docs/refund/) (14-day money-back guarantee for first purchase).
+- See [Pricing](/spacereplica-docs/pricing/) for checkout and [End User Terms](/spacereplica-docs/terms/).
 
 ## 9. Support
 

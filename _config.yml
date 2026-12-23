@@ -5,7 +5,9 @@ markdown: kramdown
 permalink: pretty
 show_downloads: false
 header_pages:
+  - pricing.md
   - docs.md
+  - refund.md
   - privacy.md
   - dpa.md
   - terms.md

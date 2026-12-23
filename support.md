@@ -35,6 +35,8 @@ Include the following non-sensitive details so we can investigate quickly:
 
 ## Product documentation and policies
 
+- [Pricing and Pro license](../pricing/)
+- [Refund Policy](../refund/)
 - [Product documentation](../docs/)
 - [Privacy Policy](../privacy/)
 - [Data Processing Agreement](../dpa/)

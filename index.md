@@ -8,14 +8,20 @@ permalink: /
 
 Copy a Confluence Cloud space — pages, folders, blog posts, comments, links, attachments, labels and restrictions — into a new private space or an existing destination space, then verify and report the result.
 
-## Public documents
+## Get SpaceReplica
 
+- [Pricing](pricing/) — free tier and Pro annual license ($99/year per Confluence site), checkout and activation
+- [Refund Policy](refund/) — 14-day money-back guarantee and renewal cancellation
 - [Product documentation](docs/) — setup, copy options, what gets copied, limitations and troubleshooting
 - [Privacy Policy](privacy/) — what data the app processes and how it is handled
 - [Data Processing Agreement](dpa/) — GDPR Article 28-style processor terms
 - [End User Terms](terms/) — Provider-Specific Terms that supplement Atlassian's standard end-user agreement
 - [Security Policy](security/) — architecture, data handling and vulnerability reporting
 - [Support](support/) — how to get help and report a security issue
+
+## Demo
+
+Watch the 30-second demo: [SpaceReplica for Confluence on YouTube](https://youtu.be/xoogmXjRm6Q).
 
 ## About SpaceReplica
 

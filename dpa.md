@@ -10,7 +10,7 @@ permalink: /dpa/
 ## 1. Parties and roles
 
 - **Customer (Controller):** the organization that installs the App on its Atlassian Cloud site.
-- **Provider (Processor):** Adel Bentayeb, Grazia Deledda 2, Treviolo, Italy, contact adel@spacereplica.space.
+- **Provider (Processor):** Adel Bentayeb, Algeria, contact adel@spacereplica.space.
 - Customer is the controller of End-User Data processed through the App. Provider processes End-User Data only on Customer's documented instructions to provide the App, as described in this DPA and the Marketplace listing/docs.
 - Where Customer is not the controller (e.g., a reseller or agent), Customer warrants it has authority to appoint Provider as processor on the controller's behalf.
 
@@ -33,11 +33,11 @@ Special-category data and data relating to criminal convictions are **not intent
 
 ## 4. Processing instructions
 
-Provider processes End-User Data only: (a) to provide, secure and support the App; (b) as documented in the Marketplace listing, documentation and Privacy Policy; and (c) as required by law. Provider will notify Customer if it believes an instruction infringes applicable data protection law (unless legally prohibited). The App does not use End-User Data for marketing, profiling, AI/LLM training, selling, or any purpose other than providing the App.
+Provider processes End-User Data only: (a) to provide, secure and support the App; (b) as documented on the product pricing page, documentation and Privacy Policy; and (c) as required by law. Provider will notify Customer if it believes an instruction infringes applicable data protection law (unless legally prohibited). The App does not use End-User Data for marketing, profiling, AI/LLM training, selling, or any purpose other than providing the App.
 
 ## 5. Confidentiality and personnel
 
-Provider ensures that personnel authorized to process End-User Data are bound by confidentiality obligations and access it only as needed to provide support or security. As a Forge app with no external egress, Provider has no standing access to Customer's End-User Data; support access occurs only if Customer voluntarily provides information (e.g., screenshots or diagnostics).
+Provider ensures that personnel authorized to process End-User Data are bound by confidentiality obligations and access it only as needed to provide support or security. As a Forge app whose only external call is Paddle licence verification (without End-User Data), Provider has no standing access to Customer's End-User Data; support access occurs only if Customer voluntarily provides information (e.g., screenshots or diagnostics).
 
 ## 6. Retention, deletion and return
 
@@ -51,9 +51,9 @@ Provider ensures that personnel authorized to process End-User Data are bound by
 
 Taking into account the nature of the data and risks, Provider implements:
 
-1. **Forge-hosted processing and storage** in Atlassian's environment; no external network egress, no remote backend, no external analytics or subprocessors, and no public web-trigger endpoints.
+1. **Forge-hosted processing and storage** in Atlassian's environment; no remote backend, external content storage, external analytics or public web-trigger endpoints. The only external request is Paddle's licence-verification API (email/subscription status only; no End-User Data).
 2. **Access control:** Confluence calls run as the acting user via `api.asUser()` with offline user impersonation; resolvers use the invoking user and the background worker loads the stored job owner (refusing jobs without a valid owner). Job access is restricted to the job owner; paid license state is checked in resolvers and worker.
-3. **Least-privilege scopes:** twenty Confluence/storage scopes: page/attachment/label/space scopes, folder read/write/delete, hierarchical-content read, comment read/write/delete, and RBAC space.permission read/write for optional masked role-assignment copy; no admin, email, Jira or user-management scopes; no egress.
+3. **Least-privilege scopes:** twenty Confluence/storage scopes: page/attachment/label/space scopes, folder read/write/delete, hierarchical-content read, comment read/write/delete, and RBAC space.permission read/write for optional masked role-assignment copy; no admin, email, Jira or user-management scopes. External egress is limited to Paddle licence verification.
 4. **Input validation and limits:** 500 pages per job (largest live-tested scale); 25 MB attachment size cap; report pagination cap; host/path validation for attachment downloads; filename sanitization for multipart upload; request payload validation.
 5. **Logging:** structured logs contain random job IDs, stages, counts and error codes only; no page titles, content, account IDs or personal data.
 6. **Error handling:** response bodies are never surfaced or logged; retries are bounded with backoff; errors are mapped to safe codes/messages.
@@ -68,7 +68,7 @@ Taking into account the nature of the data and risks, Provider implements:
 |---|---|---|---|
 | Atlassian (Forge platform) | Hosted compute, Forge Key-Value Store, Forge UI, Confluence APIs | Data-residency location of the customer's Confluence site (or as selected by Customer) | Platform provider under Customer's Atlassian agreement; Forge hosted storage is data-residency-enabled and pinned |
 
-No other subprocessors are authorized for End-User Data. Provider does not use external cloud hosting, analytics, email/SMTP or AI services in the App. Provider will not add a subprocessor without prior notice and Customer's right to object where required by law.
+No other subprocessors are authorized for End-User Data. Paddle.com Market Limited is the Merchant of Record for website purchases and receives licence-verification data (email/subscription status), not End-User Data. Provider does not use external cloud hosting, analytics, email/SMTP or AI services in the App. Provider will not add a subprocessor without prior notice and Customer's right to object where required by law.
 
 ## 9. Data subject rights and assistance
 
@@ -96,6 +96,6 @@ This DPA supplements the Privacy Policy at https://adelb3n.github.io/spacereplic
 
 ## Annex A — Technical and organizational measures summary
 
-See §7. Additional detail: Forge-hosted functions run with Node.js 22; KVS keys are namespaced by job ID; KVS manifest/report values are chunked; no external fetch permissions in the manifest; `app.licensing.enabled: true`; scheduled cleanup runs daily with `appIsLicensed: true`; production dependency audit 0 vulnerabilities at build time (re-verified 2026-12-21).
+See §7. Additional detail: Forge-hosted functions run with Node.js 22; KVS keys are namespaced by job ID; KVS manifest/report values are chunked; external egress is limited to Paddle licence verification; custom Paddle licence gating is used for direct distribution (no Atlassian Marketplace licensing); scheduled cleanup runs daily; production dependency audit 0 vulnerabilities at build time (re-verified 2026-12-21).
 
 
