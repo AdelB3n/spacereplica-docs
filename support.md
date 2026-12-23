@@ -28,6 +28,10 @@ Include the following non-sensitive details so we can investigate quickly:
 
 ## Common issues
 
+- **Free trial used / trial limit:** each Confluence site gets one 25-page trial copy (including sites with 1–10 users). Retry a failed trial from **Recent jobs**; reinstalling the app does not reset it. Upgrade to Pro via the pricing page or contact support.
+- **Free preview limit:** each site gets 5 free previews in total; Pro includes unlimited previews.
+- **Monthly Pro limit reached:** each Pro site can copy 2,000 pages per UTC calendar month; the limit resets on the first day of the next month. Contact support if you need a higher limit.
+- **Paused / usage check unavailable:** trials or copies may be temporarily paused, or the usage check may be unavailable; try again shortly or contact support.
 - **Copy failed partway through:** open the job report in the app; use **Retry failed** to resume from the saved checkpoint without duplicating created pages.
 - **Attachment skipped:** attachments over 25 MB are skipped and listed in the report (`ATTACHMENT_TOO_LARGE`). Copy larger attachments manually in Confluence.
 - **Restriction failed:** pages whose restrictions cannot be applied and verified fail closed (content is not copied to the destination page). Review the report and retry or adjust permissions.
