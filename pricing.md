@@ -14,7 +14,7 @@ Copy a whole Confluence Cloud space — pages, folders, blog posts, footer comme
 
 | Plan | Price | Limits |
 |---|---|---|
-| **Free** | $0 | **One free trial copy per Confluence site**, up to **25 pages**, plus **5 free copy-plan previews per site in total**. Includes sites with 1–10 users. |
+| **Free** | $0 | **One free trial copy per Confluence site**, up to **25 pages**, plus **5 free previews per site in total** (copy-plan previews and template substitution previews). Includes sites with 1–10 users. |
 | **Pro — annual site license** | **$99/year per Confluence site** | Copy up to **500 pages per copy** and **2,000 pages per site per calendar month (UTC)**, with unlimited previews. Includes pages, folders, blogs, footer comments, links, labels, attachments, restrictions, templates, exports, report delivery and undo. |
 
 One Pro license covers one Confluence site. No per-user pricing. Applicable taxes are calculated at checkout by Paddle.
@@ -24,7 +24,7 @@ One Pro license covers one Confluence site. No per-user pricing. Applicable taxe
 - **One free trial copy per Confluence site:** the trial copies up to **25 pages** and is available on every Confluence site, including sites with 1–10 users. It is one trial per site, not per user or per job.
 - **Failed trial retry:** if the trial copy fails, retry it with **Retry failed** in Recent jobs. Retrying does not grant another trial or extra pages.
 - **Limits survive reinstall:** the trial and preview counts are stored in a Confluence app property and are not reset by uninstalling/reinstalling the app or deleting the job.
-- **5 free previews per site in total:** starting a copy-plan preview consumes one preview. Pro includes unlimited previews.
+- **5 free previews per site in total:** starting a copy-plan preview or a template substitution preview consumes one preview. Pro includes unlimited previews.
 - **Pro monthly allowance:** up to **2,000 copied pages per Confluence site per calendar month (UTC)**, across all Pro copies on that site. The limit resets on the first day of the next month (UTC). Pages count when indexing begins; retrying the same copy does not count them again.
 - **When a limit is reached:** the app shows a clear message with links to upgrade to Pro or contact support. The app may also temporarily pause trials or copies for maintenance; in that case it shows a notice instead of starting work.
 

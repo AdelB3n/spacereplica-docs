@@ -22,7 +22,7 @@ SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge
 - To copy: you need permission to view the source space and permission to create pages in the destination (or create a space if using the new-private-space option).
 - To use an existing destination space: you need access to that space and knowledge of whether you can create pages there. The optional parent page must belong to the destination space.
 - **Free trial:** one free trial copy per Confluence site, up to **25 pages**, including sites with 1–10 users. A failed trial can be retried from **Recent jobs**; retrying does not grant another trial or extra pages. The trial is one per site and is not reset by uninstalling/reinstalling the app.
-- **Free previews:** **5 copy-plan previews per Confluence site in total**. Starting a preview consumes one; Pro includes unlimited previews.
+- **Free previews:** **5 previews per Confluence site in total** (copy-plan previews and template substitution previews). Starting a preview consumes one; Pro includes unlimited previews.
 - **Pro:** $99/year per Confluence site, activated with the email address from your Paddle receipt. Pro allows up to **500 pages per copy** and **2,000 copied pages per site per calendar month (UTC)** across all Pro copies on that site. The monthly limit resets on the first day of the next month (UTC).
 - **When a limit is reached:** the app shows a clear message with links to upgrade to Pro or contact support. Trials or copies may also be paused temporarily for maintenance; the app shows a notice instead of starting work.
 
@@ -150,7 +150,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 
 - Up to 500 pages per copy (largest scale verified through the UI with independent REST comparison).
 - Free trial: one 25-page trial copy per Confluence site (including sites with 1–10 users); a failed trial can be retried from Recent jobs without granting extra pages. Trial and preview counts are stored in a Confluence app property and are not reset by reinstalling the app or deleting the job.
-- Free previews: 5 copy-plan previews per site in total. Pro includes unlimited previews.
+- Free previews: 5 previews per site in total (copy-plan and template substitution previews). Pro includes unlimited previews.
 - Pro monthly allowance: 2,000 copied pages per Confluence site per UTC calendar month across all Pro copies; resets on the first day of the next month (UTC). Pages count when indexing begins; retrying the same copy does not count them again.
 - Attachment size cap: 25 MB per file. Attachment bytes are processed in memory within Forge function limits.
 - Very large pages or spaces may take time; work is chunked across background invocations (300s function timeout, 210s soft budget per chunk).
@@ -195,7 +195,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 
 ## 8. Pricing and licensing
 
-- **Free:** one free trial copy per Confluence site, up to 25 pages (including sites with 1–10 users), plus 5 free copy-plan previews per site in total. A failed trial can be retried from Recent jobs without granting extra pages. Trial/preview limits are not reset by reinstalling the app.
+- **Free:** one free trial copy per Confluence site, up to 25 pages (including sites with 1–10 users), plus 5 free previews per site in total (copy-plan and template substitution previews). A failed trial can be retried from Recent jobs without granting extra pages. Trial/preview limits are not reset by reinstalling the app.
 - **Pro:** $99/year per Confluence site, billed through Paddle as reseller and Merchant of Record. Pro unlocks up to 500 pages per copy, 2,000 copied pages per site per calendar month (UTC), unlimited previews and all features.
 - When a limit is reached, the app shows a clear message with links to upgrade to Pro or contact support. Trials or copies may be temporarily paused for maintenance; the app shows a notice instead of starting work.
 - Activate Pro inside SpaceReplica using the email address from your Paddle receipt. One Pro license covers one Confluence site; no per-user pricing.
