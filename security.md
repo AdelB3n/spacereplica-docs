@@ -26,7 +26,7 @@ For full details see the Privacy Policy, DPA and Product Documentation.
 
 ## Supported versions
 
-Security fixes are applied to the current production deployment of the app in the Forge production environment. Because Forge apps are hosted and updated centrally, there are no customer-managed versions to patch; customers receive fixes after we deploy a new production version. We aim to fix confirmed vulnerabilities according to the Marketplace Security Bug Fix Policy.
+Security fixes are applied to the current production deployment of the app in the Forge production environment. Because Forge apps are hosted and updated centrally, there are no customer-managed versions to patch; customers receive fixes after we deploy a new production version. We aim to fix confirmed vulnerabilities promptly and in line with the security requirements applicable to our Atlassian Forge app.
 
 ## Reporting a vulnerability
 
@@ -46,7 +46,7 @@ We do not currently operate a paid bug bounty program; report handling is best e
 If we become aware of a security incident affecting the app, we will:
 
 1. Contain and investigate the issue, and deploy a fix or roll back through Forge where needed;
-2. Notify Atlassian and affected customers as required by applicable law and the Marketplace Partner Agreement (we aim to notify affected customers without undue delay and, where feasible, within 72 hours of becoming aware of a personal data breach);
+2. Notify Atlassian and affected customers as required by applicable law and our Atlassian Forge/developer terms (we aim to notify affected customers without undue delay and, where feasible, within 72 hours of becoming aware of a personal data breach);
 3. Provide available information about the incident and remediation steps.
 
 ## Compliance and certifications

@@ -11,7 +11,7 @@ permalink: /dpa/
 
 - **Customer (Controller):** the organization that installs the App on its Atlassian Cloud site.
 - **Provider (Processor):** Adel Bentayeb, Algeria, contact adel@spacereplica.space.
-- Customer is the controller of End-User Data processed through the App. Provider processes End-User Data only on Customer's documented instructions to provide the App, as described in this DPA and the Marketplace listing/docs.
+- Customer is the controller of End-User Data processed through the App. Provider processes End-User Data only on Customer's documented instructions to provide the App, as described in this DPA and the product documentation.
 - Where Customer is not the controller (e.g., a reseller or agent), Customer warrants it has authority to appoint Provider as processor on the controller's behalf.
 
 ## 2. Subject matter, nature, purpose and duration
@@ -83,7 +83,7 @@ Provider will notify Customer without undue delay and, where feasible, within **
 
 ## 11. Audits and compliance
 
-Provider will provide reasonable information reasonably requested by Customer to demonstrate compliance with this DPA, including the public security information in the Marketplace Privacy & Security tab and Security Policy at https://adelb3n.github.io/spacereplica-docs/security/. On-site audits are unavailable because Provider stores no End-User Data on its own systems; any audit must respect Atlassian's platform terms.
+Provider will provide reasonable information reasonably requested by Customer to demonstrate compliance with this DPA, including the public Security Policy at https://adelb3n.github.io/spacereplica-docs/security/ and Privacy Policy at https://adelb3n.github.io/spacereplica-docs/privacy/. On-site audits are unavailable because Provider stores no End-User Data on its own systems; any audit must respect Atlassian's platform terms.
 
 ## 12. International transfers
 
@@ -91,7 +91,7 @@ The App stores copied-space End-User Data only in Atlassian Cloud (Forge hosted 
 
 ## 13. Term, termination and liability
 
-This DPA remains in effect while the App is installed or Provider retains End-User Data. Termination is governed by the applicable Marketplace terms and Provider's agreement with Atlassian. Liability under this DPA is subject to the limitations in the End User Terms/Standard Agreement, except where prohibited by law. If any provision is invalid, the remainder stays in effect.
+This DPA remains in effect while the App is installed or Provider retains End-User Data. Termination is governed by the applicable Atlassian Forge/developer terms and Provider's agreement with Atlassian. Liability under this DPA is subject to the limitations in the End User Terms/Standard Agreement, except where prohibited by law. If any provision is invalid, the remainder stays in effect.
 
 ## 14. Order of precedence
 
