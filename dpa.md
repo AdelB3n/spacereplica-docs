@@ -5,7 +5,7 @@ permalink: /dpa/
 ---
 # Data Processing Agreement (DPA) — SpaceReplica for Confluence
 
-**Effective date:** 2026-12-23
+**Effective date:** 2026-12-24
 
 ## 1. Parties and roles
 
@@ -29,6 +29,7 @@ permalink: /dpa/
 | The Confluence user who starts a copy job | Atlassian `accountId`, job metadata (IDs, counts, dates, error codes), saved templates owned by that user (name, source space reference, variable definitions/options/defaults, destination patterns/options) |
 | Users included in page/folder/blog restriction principals and RBAC role assignments | User/group/role principal IDs (used to apply restrictions and optional RBAC role assignments; RBAC principal/role IDs are not stored in reports or app storage; restriction IDs are not stored in reports) |
 | Confluence site (operational quota ledger) | Random trial job ID, trial status/pages used/timestamps, free previews used, monthly copied-page count/month and update timestamp stored in a Confluence app property (`spacereplica.site-usage.v1`); no page content, titles, user identifiers or email addresses |
+| Users activating Pro | Checkout email entered for Pro activation, Paddle customer/subscription IDs, subscription status, checked timestamp | Sent to Paddle's licence-verification API (with the App's API key) to verify Pro; cached in Forge KVS (`license:paddle:state`) while the App is installed; no copied-space End-User Data is sent |
 
 Special-category data and data relating to criminal convictions are **not intentionally** processed. Customer is responsible for ensuring its Confluence content and copying instructions comply with applicable law.
 
@@ -38,12 +39,13 @@ Provider processes End-User Data only: (a) to provide, secure and support the Ap
 
 ## 5. Confidentiality and personnel
 
-Provider ensures that personnel authorized to process End-User Data are bound by confidentiality obligations and access it only as needed to provide support or security. As a Forge app whose only external call is Paddle licence verification (without End-User Data), Provider has no standing access to Customer's End-User Data; support access occurs only if Customer voluntarily provides information (e.g., screenshots or diagnostics).
+Provider ensures that personnel authorized to process End-User Data are bound by confidentiality obligations and access it only as needed to provide support or security. As a Forge app whose only external call is Paddle licence verification (which receives the checkout email entered for activation and subscription status, not copied-space End-User Data or Confluence content), Provider has no standing access to Customer's End-User Data; support access occurs only if Customer voluntarily provides information (e.g., screenshots or diagnostics).
 
 ## 6. Retention, deletion and return
 
 - Job metadata, manifests, states, mappings and reports are retained for **30 days** after job creation and deleted by a daily scheduled trigger.
 - A user may delete a job immediately from the App; deletion removes the job's app-storage keys and report access.
+- The Pro licence cache (checkout email, Paddle customer/subscription IDs, status, checked timestamp) is stored in Forge KVS while the App is installed, overwritten on each activation/re-check, and removed under Forge's uninstall lifecycle.
 - On uninstall, Atlassian's Forge hosted-storage lifecycle governs job/preview/template/report data: Forge storage is soft-deleted and retained for Atlassian's recovery window (currently documented as 28 days from uninstall for recovery requests), then destroyed. The App cannot access it after uninstall. The site-usage ledger is a Confluence app property and is deliberately retained across uninstall/reinstall to prevent resetting trial, preview and monthly limits; it contains no Confluence content or user identifiers.
 - Page bodies, comment text and attachment bytes are processed transiently in Forge function memory and are not persisted in app storage; copies live in Customer's Confluence destination space under Customer's control. A metadata-only report delivered at the owner's request (JSON attachment or report page) and any templates saved by the owner remain in app storage until the owner deletes them (templates) or in the destination space until manually removed (delivered report artifacts).
 - Upon Customer's written request, Provider will use reasonable efforts to delete any support correspondence containing End-User Data, unless retention is required by law.
@@ -52,7 +54,7 @@ Provider ensures that personnel authorized to process End-User Data are bound by
 
 Taking into account the nature of the data and risks, Provider implements:
 
-1. **Forge-hosted processing and storage** in Atlassian's environment; no remote backend, external content storage, external analytics or public web-trigger endpoints. The only external request is Paddle's licence-verification API (email/subscription status only; no End-User Data).
+1. **Forge-hosted processing and storage** in Atlassian's environment; no remote backend, external content storage, external analytics or public web-trigger endpoints. The only external request is Paddle's licence-verification API (it receives the checkout email entered for activation and returns customer/subscription status; no copied-space End-User Data or Confluence content).
 2. **Access control:** Confluence calls run as the acting user via `api.asUser()` with offline user impersonation; resolvers use the invoking user and the background worker loads the stored job owner (refusing jobs without a valid owner). Job access is restricted to the job owner; paid license state is checked in resolvers and worker.
 3. **Least-privilege scopes:** twenty-two Confluence/storage scopes: `storage:app`, Confluence app-data read/write for the site-usage ledger, page/attachment/label/space scopes, folder read/write/delete, hierarchical-content read, comment read/write/delete, and RBAC space.permission read/write for optional masked role-assignment copy; no admin, email, Jira or user-management scopes. External egress is limited to Paddle licence verification.
 4. **Input validation and limits:** 500 pages per copy (largest live-tested scale), one 25-page free trial per Confluence site, 5 free previews per site, 2,000 copied Pro pages per site per UTC month, and an operator pause switch for trials/all copies; 25 MB attachment size cap; report pagination cap; host/path validation for attachment downloads; filename sanitization for multipart upload; request payload validation.
@@ -69,7 +71,7 @@ Taking into account the nature of the data and risks, Provider implements:
 |---|---|---|---|
 | Atlassian (Forge platform) | Hosted compute, Forge Key-Value Store, Confluence app properties, Forge UI, Confluence APIs | Data-residency location of the customer's Confluence site (or as selected by Customer) | Platform provider under Customer's Atlassian agreement; Forge hosted storage is data-residency-enabled and pinned |
 
-No other subprocessors are authorized for End-User Data. Paddle.com Market Limited is the Merchant of Record for website purchases and receives licence-verification data (email/subscription status), not End-User Data. Provider does not use external cloud hosting, analytics, email/SMTP or AI services in the App. Provider will not add a subprocessor without prior notice and Customer's right to object where required by law.
+No other subprocessors are authorized for copied-space End-User Data. Paddle.com Market Limited is the Merchant of Record for website purchases and receives the checkout email entered for Pro activation and subscription status to verify the licence; it does not receive Confluence page, space, attachment or comment content. Provider does not use external cloud hosting, analytics, email/SMTP or AI services in the App. Provider will not add a subprocessor without prior notice and Customer's right to object where required by law.
 
 ## 9. Data subject rights and assistance
 
@@ -85,7 +87,7 @@ Provider will provide reasonable information reasonably requested by Customer to
 
 ## 12. International transfers
 
-The App stores End-User Data only in Atlassian Cloud (Forge hosted storage and Confluence app properties in the Customer's site), which stays in the Customer's selected data residency location; the App does not export End-User Data outside the EEA/UK/Switzerland or other regions where Customer's site is hosted. Where a transfer is deemed to occur, the parties rely on the transfer mechanisms in Customer's agreement with Atlassian and/or Standard Contractual Clauses as required by law. Provider will cooperate to execute additional transfer terms if reasonably required.
+The App stores copied-space End-User Data only in Atlassian Cloud (Forge hosted storage and Confluence app properties in the Customer's site), which stays in the Customer's selected data residency location; the App does not export copied-space End-User Data or Confluence content outside the EEA/UK/Switzerland or other regions where Customer's site is hosted. The checkout email entered for Pro activation is sent to Paddle for licence verification as described in §7 and §8. Where a transfer is deemed to occur, the parties rely on the transfer mechanisms in Customer's agreement with Atlassian and/or Standard Contractual Clauses as required by law. Provider will cooperate to execute additional transfer terms if reasonably required.
 
 ## 13. Term, termination and liability
 
@@ -97,6 +99,6 @@ This DPA supplements the Privacy Policy at https://adelb3n.github.io/spacereplic
 
 ## Annex A — Technical and organizational measures summary
 
-See §7. Additional detail: Forge-hosted functions run with Node.js 22; KVS keys are namespaced by job ID; KVS manifest/report values are chunked; the site-usage ledger is a single Confluence app property with a short KVS mutex for serialized updates; external egress is limited to Paddle licence verification; custom Paddle licence gating is used for direct distribution (no Atlassian Marketplace licensing); scheduled cleanup runs daily; production dependency audit 0 vulnerabilities at build time (re-verified 2026-12-23).
+See §7. Additional detail: Forge-hosted functions run with Node.js 22; KVS keys are namespaced by job ID; KVS manifest/report values are chunked; the site-usage ledger is a single Confluence app property with a short KVS mutex for serialized updates; external egress is limited to Paddle licence verification (checkout email + subscription status, no Confluence content; licence cache in KVS `license:paddle:state`); custom Paddle licence gating is used for direct distribution (no Atlassian Marketplace licensing); scheduled cleanup runs daily; production dependency audit 0 vulnerabilities at build time (re-verified 2026-12-23).
 
 

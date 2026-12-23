@@ -35,7 +35,7 @@ One Pro license covers one Confluence site. No per-user pricing. Applicable taxe
 
 **Paddle is the reseller and Merchant of Record for paid purchases made through this site.** Paddle.com Market Limited handles checkout, payment, invoicing, applicable sales tax/VAT and refunds. The [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) apply to your purchase. Your card statement will show a Paddle descriptor.
 
-After purchase, activate Pro inside SpaceReplica using the **email address from your Paddle receipt**. Your license covers the Confluence site where you activate it. Keep your Paddle receipt for renewal or support.
+After purchase, activate Pro inside SpaceReplica using the **email address from your Paddle receipt**. During activation and periodic license re-checks, SpaceReplica sends that email address and its own Paddle API key to Paddle's license-verification API; no Confluence content is sent. Your license covers the Confluence site where you activate it. Keep your Paddle receipt for renewal or support.
 
 ## What Pro includes
 

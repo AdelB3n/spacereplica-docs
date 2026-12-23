@@ -5,7 +5,7 @@ permalink: /privacy/
 ---
 # Privacy Policy — SpaceReplica for Confluence
 
-**Effective date:** 2026-12-23
+**Effective date:** 2026-12-24
 
 ## 1. Who we are
 
@@ -18,7 +18,7 @@ This Privacy Policy explains how we handle data when you install and use the App
 - The App is a Confluence Cloud app built on Atlassian Forge. It is installed and used within your organization's Atlassian Cloud site.
 - For End-User Data processed through the App, your organization is the **controller** and we act as a **processor** on your instructions, as described in our Data Processing Agreement at https://adelb3n.github.io/spacereplica-docs/dpa/.
 - Atlassian provides the underlying Forge platform (hosted compute, storage, UI, and product APIs) under your agreement with Atlassian. This policy does not replace Atlassian's own privacy practices.
-- For paid purchases made through our website, **Paddle.com Market Limited** acts as the reseller and Merchant of Record and handles checkout, payment, invoicing, applicable sales tax/VAT and refunds. Paddle processes payment and billing data under its own privacy policy; we receive the order/subscription identifier, email address, plan and licence status needed to activate and support your licence. The App itself does not receive or store payment-card details.
+- For paid purchases made through our website, **Paddle.com Market Limited** acts as the reseller and Merchant of Record and handles checkout, payment, invoicing, applicable sales tax/VAT and refunds. Paddle processes payment and billing data under its own privacy policy; we receive the order/subscription identifier, email address, plan and licence status needed to activate and support your licence. When you activate Pro inside the App, the App sends the checkout email you enter to Paddle's license-verification API and caches the returned Paddle customer/subscription IDs, status and email in Forge KVS as described in §3. The App itself does not receive or store payment-card details.
 
 ## 3. Data the App processes
 
@@ -41,9 +41,10 @@ When a user runs a copy job, the App processes the following data from the sourc
 | Delivered verification reports | Metadata-only report JSON attached to the destination homepage, or a metadata-only report page created under the destination homepage | Created only when the owner explicitly clicks a delivery action; stored in the customer's own Confluence destination space and remains until manually removed (app retention/deletion does not remove delivered artifacts) |
 | Diagnostics | Job ID, stage, counts, error codes | Stored in job metadata and written to Forge logs (see §6) |
 | Site usage ledger | Random trial job ID, trial status/pages used/timestamps, number of free previews used, monthly copied-page count and month, update timestamp (stored as Confluence app property `spacereplica.site-usage.v1`; site identity is implicit in the property) | Used only to enforce the one-trial-per-site, 5-preview and Pro monthly limits; contains no page content, titles, user identifiers or email addresses. Intentionally persists across deleting jobs and across app uninstall/reinstall so limits cannot be reset. |
+| Pro licence activation and cache | Checkout email entered by a Confluence user for Pro activation, Paddle customer ID, subscription ID, subscription status, checked timestamp | The entered email is sent to Paddle's license-verification API on activation and on periodic re-checks; the app caches the email, Paddle customer/subscription IDs, status and checked timestamp in Forge Key-Value Store key `license:paddle:state` while installed. No Confluence page, space, attachment or comment content is sent. |
 | Website purchase and licence data (website, not App End-User Data) | Name, email address, billing country/address, Paddle customer/subscription identifiers, plan, payment status and invoices | Collected and processed by Paddle as Merchant of Record under Paddle's privacy policy; we receive the email address, order/subscription identifier and licence status to activate and support the licence and for tax/accounting records. Payment-card details are handled by Paddle and are not received by the App or Provider. |
 
-The App does **not** collect email addresses, names, avatars, passwords, payment-card data, or marketing/analytics identifiers from Confluence users, and it does not use AI/LLM services. Website purchase data is separate from App End-User Data and is described above.
+The App does **not** collect names, avatars, passwords, payment-card data, or marketing/analytics identifiers from Confluence users, and it does not use AI/LLM services. The only email address the App processes is the checkout email a user voluntarily enters to activate Pro (see the Pro licence activation and cache row above); website purchase data is separate from App End-User Data and is described above.
 
 ## 4. How we use data
 
@@ -61,7 +62,7 @@ We do **not** sell data, use it for advertising, use it to train AI models, or s
 ## 5. Storage, location and security
 
 - **Atlassian-hosted storage:** Job, preview, template and report data is stored in Atlassian Forge Key-Value Store, which is provisioned in your site's Atlassian app partition and is data-residency-enabled. Atlassian pins data to the host app's residency location and moves it with the host app when migrated. The small site-usage ledger is stored as a Confluence app property in your Confluence site (also within Atlassian Cloud) so it remains available across uninstall/reinstall of the app.
-- **Limited external egress:** The App's only external request is to **Paddle's license-verification API** to check a Pro licence using the checkout email/subscription data; no Confluence End-User Data is sent. There is no remote backend, external content storage or external analytics.
+- **Limited external egress:** The App's only external request is to **Paddle's license-verification API** when a user activates or re-checks Pro. On activation it sends the checkout email entered by the user (and its own Paddle API key) to `https://sandbox-api.paddle.com` in development or `https://api.paddle.com` in production; Paddle returns customer/subscription records from which the App uses customer ID, subscription ID, status and price ID. No Confluence page, space, attachment, comment, account ID or profile data is sent. There is no remote backend, external content storage or external analytics.
 - **Security measures:** calls run as the acting Confluence user; job access is restricted to the owner; input validation and size/limit guards are applied; logs omit page titles and content; errors are sanitized; production dependency audit is clean.
 - **Encryption:** Atlassian Forge provides encryption in transit and at rest for Forge-hosted storage and functions. We do not store App data outside Atlassian.
 
@@ -72,17 +73,18 @@ The App writes structured Forge logs containing random job IDs, processing stage
 ## 7. Retention and deletion
 
 - **In-app retention:** Job metadata, manifests, page states, mappings and reports are retained for **30 days** after job creation and then deleted by a daily scheduled cleanup.
+- **Pro licence cache:** The checkout email entered for activation, Paddle customer/subscription IDs, status and checked timestamp are stored in Forge Key-Value Store key `license:paddle:state` while the App is installed. The state is overwritten on each activation/re-check (active state is cached for 24 hours, with a 7-day grace period if a refresh fails) and is removed under Forge's uninstall/app-storage lifecycle. It is not part of job deletion or the 30-day job cleanup.
 - **Immediate deletion:** A user can delete a job from the App's home screen. Deletion removes the job's app-storage keys and user-index entry; the report is no longer accessible in the App. Templates can be deleted by their owner at any time. Report artifacts delivered to the destination space are separate Confluence content and must be removed in Confluence.
 - **Site usage ledger:** The trial, free-preview and Pro monthly counters are retained as a Confluence app property for as long as needed to enforce those limits. They are not removed when a job is deleted and are deliberately retained across app uninstall/reinstall. They contain no Confluence content or user identifiers.
-- **Forge platform retention:** For job, preview, template and report data, Atlassian's Forge hosted-storage lifecycle applies on uninstall and deletion. As of the effective date, Forge documentation states that app storage is soft-deleted on uninstall and retained for Atlassian's recovery window (28 days per Forge's recovery documentation), then destroyed. The App cannot access it after uninstall; the Confluence app-property usage ledger remains part of the site and is available again if the App is reinstalled.
+- **Forge platform retention:** For job, preview, template, report and Pro licence-cache data, Atlassian's Forge hosted-storage lifecycle applies on uninstall and deletion. As of the effective date, Forge documentation states that app storage is soft-deleted on uninstall and retained for Atlassian's recovery window (28 days per Forge's recovery documentation), then destroyed. The App cannot access it after uninstall; the Confluence app-property usage ledger remains part of the site and is available again if the App is reinstalled.
 - **Support correspondence:** If you email support, we keep the correspondence and any information you choose to send only as long as needed to resolve the request and meet legal obligations, then delete it.
 
 ## 8. Sharing and subprocessors
 
 - **Atlassian Forge:** Atlassian hosts the App's compute and storage as part of the Forge platform under your Atlassian agreement.
-- **Paddle (website purchases and licence verification):** Paddle.com Market Limited acts as the reseller and Merchant of Record for paid purchases made through our website and processes checkout, payment, tax and invoicing data as an independent controller under its own privacy policy. The App contacts Paddle's licence API only to verify a Pro licence (email/subscription identifier and plan status); no Confluence End-User Data is sent to Paddle. We do not use any other subprocessors.
+- **Paddle (website purchases and licence verification):** Paddle.com Market Limited acts as the reseller and Merchant of Record for paid purchases made through our website and processes checkout, payment, tax and invoicing data as an independent controller under its own privacy policy. The App contacts Paddle's licence API only to verify a Pro licence (sending the checkout email entered for activation and reading customer/subscription status); no copied-space End-User Data or Confluence content is sent to Paddle. Paddle's licence API receives the request from Forge's hosted functions using the App's Paddle API key. We do not use any other subprocessors.
 - **No sale or advertising sharing.**
-- **Legal requirements:** We may disclose information if required by law, but the App stores no data outside Atlassian and we do not receive customer content at our own servers.
+- **Legal requirements:** We may disclose information if required by law, but the App itself stores data only in Atlassian-hosted storage and we do not receive customer content at our own servers.
 - **Customer support:** If you contact us at adel@spacereplica.space, we use your correspondence only to respond to your request and meet legal obligations.
 
 ## 9. Your rights
@@ -91,7 +93,7 @@ Depending on your jurisdiction (including the GDPR and CCPA/CPRA where applicabl
 
 ## 10. International transfers
 
-The App does not transfer End-User Data outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. Website purchase and licence-verification data is processed by Paddle under Paddle's privacy policy and safeguards. Our DPA at https://adelb3n.github.io/spacereplica-docs/dpa/ covers any processor obligations.
+The App does not transfer copied-space End-User Data or Confluence content outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. The checkout email entered for Pro activation is sent to Paddle for licence verification and processed under Paddle's privacy policy and safeguards; website purchase and licence-verification data is processed by Paddle under Paddle's privacy policy. Our DPA at https://adelb3n.github.io/spacereplica-docs/dpa/ covers any processor obligations.
 
 ## 11. Cookies and analytics
 

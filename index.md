@@ -25,4 +25,4 @@ Watch the 30-second demo: [SpaceReplica for Confluence on YouTube](https://youtu
 
 ## About SpaceReplica
 
-SpaceReplica for Confluence is a Confluence Cloud app hosted on Atlassian Forge. It runs with the acting user's Confluence permissions, stores job data in Forge Key-Value Store, stores site usage limits in a Confluence app property, and sends no data outside Atlassian Cloud.
+SpaceReplica for Confluence is a Confluence Cloud app hosted on Atlassian Forge. It runs with the acting user's Confluence permissions, stores job data in Forge Key-Value Store, and stores site usage limits in a Confluence app property. Confluence content stays inside Atlassian Cloud; the only external request is Paddle's license-verification API during Pro activation (checkout email and subscription status only).

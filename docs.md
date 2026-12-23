@@ -14,7 +14,7 @@ SpaceReplica for Confluence copies a Confluence Cloud space into:
 
 It copies pages, nested folders with mixed sibling order, blog posts, footer comments/replies (inline comments are converted to footer comments with a note), global labels, attachments (within a size limit), rewritten internal links and page/folder/blog restrictions (state + direct permissions, verified). On RBAC-enabled venues it can optionally copy space role assignments when the acting user can manage roles; classic space permissions remain a manual checklist. It runs a verification pass, produces a per-page report with a read-only macro audit, can export the report as JSON/CSV with a manifest hash and permission checklist, can deliver a metadata-only report artifact to the destination space at your request, and can undo content only this job created (pages, folders, blog posts and comments). Saved space templates let you reuse a source space, variables/options and destination patterns.
 
-SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge-hosted storage, and keeps Confluence content inside Atlassian Cloud. For paid-license activation, the app contacts Paddle's license API with the email/subscription data needed to verify your Pro license; page and space content is never sent to Paddle.
+SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge-hosted storage, and keeps Confluence content inside Atlassian Cloud. For paid-license activation, the app sends the checkout email entered for activation to Paddle's license API and reads customer/subscription status to verify your Pro license; page, space, attachment and comment content is never sent to Paddle.
 
 ## 2. Requirements and permissions
 
@@ -142,7 +142,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 - **Original blog post/comment authors and comment timestamps** — copied blog posts and comments are authored by the acting user at copy time; comment timestamps are not preserved. Inline comment anchors are not recreated; inline comments are converted to footer comments with a clear note.
 - **Attachment version history** — only the current version is copied.
 - **Raw text mentions** of the source space key (never rewritten).
-- **External link validation** — external URLs and anchors are left untouched; the app has no external egress.
+- **External link validation** — external URLs and anchors are left untouched; the app does not fetch or validate external links. (Its only external request is Paddle's license-verification API during Pro activation.)
 - **Attachments over 25 MB** — skipped and reported as `ATTACHMENT_TOO_LARGE`; copy larger files manually in Confluence.
 - **Space themes, icons and space-level templates** — saved SpaceReplica templates are app-side reusable definitions, not Confluence space templates.
 
@@ -189,7 +189,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 - Page bodies, comment text and attachment bytes are processed transiently in Forge function memory and are not stored in app storage.
 - Undo deletes only destination pages, folders, blog posts and comments this job created, after a two-step confirmation; spaces, pre-existing/adopted content, the destination homepage and delivered report artifacts are never deleted.
 - Reports delivered at your request (metadata-only JSON attachment or report page) are stored in your destination Confluence space until you remove them.
-- No analytics, LLM, external content storage or public web-trigger endpoints. The only external call is Paddle's license-verification API for paid-license activation (email/subscription status only; no Confluence content).
+- No analytics, LLM, external content storage or public web-trigger endpoints. The only external call is Paddle's license-verification API for paid-license activation (checkout email and subscription status only; no Confluence content). The activation request sends the checkout email entered by the user and returns Paddle customer/subscription IDs, status and price ID, which are cached in Forge KVS as the Pro license state.
 - Logs contain only random job IDs, stages, counts and error codes.
 - Full details: Privacy Policy https://adelb3n.github.io/spacereplica-docs/privacy/, DPA https://adelb3n.github.io/spacereplica-docs/dpa/, Security Policy https://adelb3n.github.io/spacereplica-docs/security/.
 
