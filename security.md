@@ -57,5 +57,5 @@ Atlassian Forge provides the underlying hosting, encryption, tenant isolation an
 
 Adel Bentayeb  
 Security contact: adel@spacereplica.space  
-Policy URL: https://adelb3n.github.io/spacereplica-docs/security/  
+Policy URL: https://spacereplica.space/security/
 Effective date: 2026-12-23

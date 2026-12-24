@@ -1,5 +1,7 @@
 title: SpaceReplica for Confluence
 description: Public legal documents, product documentation and support for SpaceReplica for Confluence.
+url: https://spacereplica.space
+baseurl: ""
 theme: minima
 markdown: kramdown
 permalink: pretty

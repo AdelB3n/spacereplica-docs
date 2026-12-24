@@ -8,7 +8,7 @@ permalink: /pricing/
 
 Copy a whole Confluence Cloud space — pages, folders, blog posts, footer comments, links, labels, attachments and restrictions — then review a per-page verification report. Forge-hosted on Atlassian Cloud.
 
-![SpaceReplica for Confluence](/spacereplica-docs/assets/logo_144x144.png){:style="width:96px;height:96px;"}
+![SpaceReplica for Confluence](/assets/logo_144x144.png){:style="width:96px;height:96px;"}
 
 ## Plans
 
@@ -54,18 +54,18 @@ After purchase, activate Pro inside SpaceReplica using the **email address from 
 - One 25-page free trial per Confluence site and 5 free previews per site in total; failed trials can be retried without granting extra pages.
 - Attachments over 25 MB are skipped and reported.
 - Same-site copy only (Confluence Cloud); no cross-site copy or ongoing sync.
-- See [product documentation](/spacereplica-docs/docs/) for the full limitations list.
+- See [product documentation](/docs/) for the full limitations list.
 
 ## Billing, renewal and refunds
 
 - Pro is an annual subscription billed through Paddle. It renews annually unless cancelled before renewal.
 - Cancel the renewal using the subscription-management link in your Paddle receipt email or contact us.
-- See our [Refund Policy](/spacereplica-docs/refund/) and [End User Terms](/spacereplica-docs/terms/).
-- Questions before buying? Email **adel@spacereplica.space** or see [Support](/spacereplica-docs/support/).
+- See our [Refund Policy](/refund/) and [End User Terms](/terms/).
+- Questions before buying? Email **adel@spacereplica.space** or see [Support](/support/).
 
 ## Install
 
-SpaceReplica for Confluence is installed on Confluence Cloud through its Forge installation link. See [documentation](/spacereplica-docs/docs/) or contact support for installation help.
+SpaceReplica for Confluence is installed on Confluence Cloud through its Forge installation link. See [documentation](/docs/) or contact support for installation help.
 
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>

@@ -1,5 +1,5 @@
-environment: sandbox
-client_token: test_bade4ff522305ac6eb1a1116638
-price_id: pri_01maj2fvt8716etta6tvr9cscv
-product_id: pro_01maj2ftzbs4aktbhdke7qjx8k
+environment: production
+client_token: live_c4546fb47cae729acd57ff1f70b
+price_id: pri_01mamvbw3sg5jmep0vhgz538h2
+product_id: pro_01mamvbvdqmk6qc6a8y09wne44
 price_display: $99/year

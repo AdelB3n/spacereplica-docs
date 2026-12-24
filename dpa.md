@@ -83,7 +83,7 @@ Provider will notify Customer without undue delay and, where feasible, within **
 
 ## 11. Audits and compliance
 
-Provider will provide reasonable information reasonably requested by Customer to demonstrate compliance with this DPA, including the public Security Policy at https://adelb3n.github.io/spacereplica-docs/security/ and Privacy Policy at https://adelb3n.github.io/spacereplica-docs/privacy/. On-site audits are unavailable because Provider stores no End-User Data on its own systems; any audit must respect Atlassian's platform terms.
+Provider will provide reasonable information reasonably requested by Customer to demonstrate compliance with this DPA, including the public Security Policy at https://spacereplica.space/security/ and Privacy Policy at https://spacereplica.space/privacy/. On-site audits are unavailable because Provider stores no End-User Data on its own systems; any audit must respect Atlassian's platform terms.
 
 ## 12. International transfers
 
@@ -95,7 +95,7 @@ This DPA remains in effect while the App is installed or Provider retains End-Us
 
 ## 14. Order of precedence
 
-This DPA supplements the Privacy Policy at https://adelb3n.github.io/spacereplica-docs/privacy/ and the End User Terms. In case of conflict on data protection matters, this DPA prevails; otherwise the End User Terms prevail.
+This DPA supplements the Privacy Policy at https://spacereplica.space/privacy/ and the End User Terms. In case of conflict on data protection matters, this DPA prevails; otherwise the End User Terms prevail.
 
 ## Annex A — Technical and organizational measures summary
 

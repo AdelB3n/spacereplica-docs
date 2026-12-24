@@ -28,7 +28,7 @@ SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge
 
 ## 3. Install and open
 
-1. Install SpaceReplica using the Forge installation link for your Confluence site (the site admin approves the app's permissions). The link is available from the [Pricing](/spacereplica-docs/pricing/) page or support if you do not have it.
+1. Install SpaceReplica using the Forge installation link for your Confluence site (the site admin approves the app's permissions). The link is available from the [Pricing](/pricing/) page or support if you do not have it.
 2. In Confluence, open **Apps → SpaceReplica** (global page route `/wiki/apps/space-replica`).
 3. The home screen shows **New space copy**, **Refresh**, and your job history for the last 30 days.
 
@@ -191,7 +191,7 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 - Reports delivered at your request (metadata-only JSON attachment or report page) are stored in your destination Confluence space until you remove them.
 - No analytics, LLM, external content storage or public web-trigger endpoints. The only external call is Paddle's license-verification API for paid-license activation (checkout email and subscription status only; no Confluence content). The activation request sends the checkout email entered by the user and returns Paddle customer/subscription IDs, status and price ID, which are cached in Forge KVS as the Pro license state.
 - Logs contain only random job IDs, stages, counts and error codes.
-- Full details: Privacy Policy https://adelb3n.github.io/spacereplica-docs/privacy/, DPA https://adelb3n.github.io/spacereplica-docs/dpa/, Security Policy https://adelb3n.github.io/spacereplica-docs/security/.
+- Full details: Privacy Policy https://spacereplica.space/privacy/, DPA https://spacereplica.space/dpa/, Security Policy https://spacereplica.space/security/.
 
 ## 8. Pricing and licensing
 
@@ -199,13 +199,13 @@ Each finding includes a manual suggestion and notes that **macro parameters were
 - **Pro:** $99/year per Confluence site, billed through Paddle as reseller and Merchant of Record. Pro unlocks up to 500 pages per copy, 2,000 copied pages per site per calendar month (UTC), unlimited previews and all features.
 - When a limit is reached, the app shows a clear message with links to upgrade to Pro or contact support. Trials or copies may be temporarily paused for maintenance; the app shows a notice instead of starting work.
 - Activate Pro inside SpaceReplica using the email address from your Paddle receipt. One Pro license covers one Confluence site; no per-user pricing.
-- Cancel renewal via the subscription-management link in your Paddle receipt or contact support. Refunds follow the [Refund Policy](/spacereplica-docs/refund/) (14-day money-back guarantee for first purchase).
-- See [Pricing](/spacereplica-docs/pricing/) for checkout and [End User Terms](/spacereplica-docs/terms/).
+- Cancel renewal via the subscription-management link in your Paddle receipt or contact support. Refunds follow the [Refund Policy](/refund/) (14-day money-back guarantee for first purchase).
+- See [Pricing](/pricing/) for checkout and [End User Terms](/terms/).
 
 ## 9. Support
 
-- Documentation: https://adelb3n.github.io/spacereplica-docs/docs/
-- Support: https://adelb3n.github.io/spacereplica-docs/support/ · adel@spacereplica.space
+- Documentation: https://spacereplica.space/docs/
+- Support: https://spacereplica.space/support/ · adel@spacereplica.space
 - Support hours: Monday–Friday (all working days; best-effort support)
 - When contacting support, include the job ID, approximate time, site URL and error message/code shown in the app. Do not send page content or credentials.
 - Provider: Adel Bentayeb.

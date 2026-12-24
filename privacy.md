@@ -9,14 +9,14 @@ permalink: /privacy/
 
 ## 1. Who we are
 
-SpaceReplica for Confluence (the "App") is provided by Adel Bentayeb ("we", "us", "our"), located in Algeria. You can contact us about privacy at adel@spacereplica.space or through https://adelb3n.github.io/spacereplica-docs/support/.
+SpaceReplica for Confluence (the "App") is provided by Adel Bentayeb ("we", "us", "our"), located in Algeria. You can contact us about privacy at adel@spacereplica.space or through https://spacereplica.space/support/.
 
-This Privacy Policy explains how we handle data when you install and use the App on a Confluence Cloud site, and when you visit https://adelb3n.github.io/spacereplica-docs/ or contact support.
+This Privacy Policy explains how we handle data when you install and use the App on a Confluence Cloud site, and when you visit https://spacereplica.space/ or contact support.
 
 ## 2. Scope and roles
 
 - The App is a Confluence Cloud app built on Atlassian Forge. It is installed and used within your organization's Atlassian Cloud site.
-- For End-User Data processed through the App, your organization is the **controller** and we act as a **processor** on your instructions, as described in our Data Processing Agreement at https://adelb3n.github.io/spacereplica-docs/dpa/.
+- For End-User Data processed through the App, your organization is the **controller** and we act as a **processor** on your instructions, as described in our Data Processing Agreement at https://spacereplica.space/dpa/.
 - Atlassian provides the underlying Forge platform (hosted compute, storage, UI, and product APIs) under your agreement with Atlassian. This policy does not replace Atlassian's own privacy practices.
 - For paid purchases made through our website, **Paddle.com Market Limited** acts as the reseller and Merchant of Record and handles checkout, payment, invoicing, applicable sales tax/VAT and refunds. Paddle processes payment and billing data under its own privacy policy; we receive the order/subscription identifier, email address, plan and licence status needed to activate and support your licence. When you activate Pro inside the App, the App sends the checkout email you enter to Paddle's license-verification API and caches the returned Paddle customer/subscription IDs, status and email in Forge KVS as described in §3. The App itself does not receive or store payment-card details.
 
@@ -93,12 +93,12 @@ Depending on your jurisdiction (including the GDPR and CCPA/CPRA where applicabl
 
 ## 10. International transfers
 
-The App does not transfer copied-space End-User Data or Confluence content outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. The checkout email entered for Pro activation is sent to Paddle for licence verification and processed under Paddle's privacy policy and safeguards; website purchase and licence-verification data is processed by Paddle under Paddle's privacy policy. Our DPA at https://adelb3n.github.io/spacereplica-docs/dpa/ covers any processor obligations.
+The App does not transfer copied-space End-User Data or Confluence content outside Atlassian products and services. Forge-hosted storage stays in the host app's data residency location. If your organization selects a residency location outside your region, Atlassian handles the hosting and transfer terms under your agreement with Atlassian. The checkout email entered for Pro activation is sent to Paddle for licence verification and processed under Paddle's privacy policy and safeguards; website purchase and licence-verification data is processed by Paddle under Paddle's privacy policy. Our DPA at https://spacereplica.space/dpa/ covers any processor obligations.
 
 ## 11. Cookies and analytics
 
 - The App does not use cookies, tracking pixels, third-party analytics or advertising tech in the App UI.
-- Our website at https://adelb3n.github.io/spacereplica-docs/ is a static informational site hosted on GitHub Pages. GitHub may process standard server-log data (such as IP address) to deliver the site; we do not use it to identify you or for marketing. We do not use analytics.
+- Our website at https://spacereplica.space/ is a static informational site hosted on GitHub Pages. GitHub may process standard server-log data (such as IP address) to deliver the site; we do not use it to identify you or for marketing. We do not use analytics.
 - The pricing page loads **Paddle.js** to show prices and open the Paddle checkout for paid purchases. Paddle may set cookies or local storage and process data as described in Paddle's privacy policy and Buyer Terms when you use checkout.
 
 ## 12. Children
@@ -107,12 +107,12 @@ The App is intended for business use in Confluence Cloud and is not directed to 
 
 ## 13. Changes
 
-We may update this Privacy Policy from time to time. We will post the updated version at https://adelb3n.github.io/spacereplica-docs/privacy/ with a new effective date. Material changes will be communicated as required by law or our agreement with your organization.
+We may update this Privacy Policy from time to time. We will post the updated version at https://spacereplica.space/privacy/ with a new effective date. Material changes will be communicated as required by law or our agreement with your organization.
 
 ## 14. Contact
 
 Adel Bentayeb  
 Algeria  
 Email: adel@spacereplica.space  
-Support: https://adelb3n.github.io/spacereplica-docs/support/  
+Support: https://spacereplica.space/support/
 Data Protection contact: adel@spacereplica.space

@@ -33,4 +33,4 @@ Nothing in this policy limits refund or cancellation rights you have under manda
 2. We reply with confirmation and ask Paddle to process the refund.
 3. Paddle issues the refund to the original payment method; timing depends on your bank/card issuer.
 
-Questions: see [Pricing](/spacereplica-docs/pricing/), [Terms](/spacereplica-docs/terms/) or [Support](/spacereplica-docs/support/).
+Questions: see [Pricing](/pricing/), [Terms](/terms/) or [Support](/support/).
