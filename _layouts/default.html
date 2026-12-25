@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if page.url == '/' %}
+    <title>{{ site.title }} — Copy and verify Confluence spaces</title>
+    {% elsif page.title %}
+    <title>{{ page.title }} | {{ site.title }}</title>
+    {% else %}
+    <title>{{ site.title }}</title>
+    {% endif %}
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:title" content="{% if page.url == '/' %}{{ site.title }} — Copy and verify Confluence spaces{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}">
+    <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ '/assets/logo_144x144.png' | absolute_url }}">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/png" href="{{ '/assets/logo_144x144.png' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/assets/logo_144x144.png' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  </head>
+  {% assign body_class = 'page-legal' %}
+  {% if page.url == '/' %}{% assign body_class = 'page-home' %}{% elsif page.url == '/pricing/' %}{% assign body_class = 'page-pricing' %}{% elsif page.url == '/docs/' %}{% assign body_class = 'page-docs' %}{% elsif page.url == '/404.html' %}{% assign body_class = 'page-404' %}{% endif %}
+  <body class="{{ body_class }}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="SpaceReplica home">
+          <img src="{{ '/assets/logo_144x144.png' | relative_url }}" alt="" width="32" height="32">
+          <span class="brand-name">SpaceReplica</span>
+          <span class="brand-sub">for Confluence</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a class="nav-link{% if page.url == '/pricing/' %} is-active{% endif %}" href="{{ '/pricing/' | relative_url }}"{% if page.url == '/pricing/' %} aria-current="page"{% endif %}>Pricing</a>
+          <a class="nav-link{% if page.url == '/docs/' %} is-active{% endif %}" href="{{ '/docs/' | relative_url }}"{% if page.url == '/docs/' %} aria-current="page"{% endif %}>Docs</a>
+          <a class="nav-link{% if page.url == '/security/' %} is-active{% endif %}" href="{{ '/security/' | relative_url }}"{% if page.url == '/security/' %} aria-current="page"{% endif %}>Security</a>
+          <a class="nav-link{% if page.url == '/support/' %} is-active{% endif %}" href="{{ '/support/' | relative_url }}"{% if page.url == '/support/' %} aria-current="page"{% endif %}>Support</a>
+          <a class="btn btn-primary btn-sm nav-cta" href="{{ site.data.paddle.install_url | escape }}">Install free trial</a>
+        </nav>
+
+        <button class="mobile-toggle" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      {% if page.url == '/' or page.url == '/pricing/' or page.url == '/404.html' %}
+      {{ content }}
+      {% else %}
+      <div class="container {% if page.url == '/docs/' %}docs-container{% else %}narrow-container{% endif %}">
+        <article class="page-content">
+          {{ content }}
+        </article>
+      </div>
+      {% endif %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="{{ '/' | relative_url }}">
+            <img src="{{ '/assets/logo_144x144.png' | relative_url }}" alt="" width="28" height="28">
+            <span class="brand-name">SpaceReplica</span>
+          </a>
+          <p>Copy a whole Confluence Cloud space — pages, folders, blog posts, comments, links, labels, attachments and restrictions — then verify every page.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="{{ '/pricing/' | relative_url }}">Pricing</a></li>
+            <li><a href="{{ '/docs/' | relative_url }}">Documentation</a></li>
+            <li><a href="{{ '/support/' | relative_url }}">Support</a></li>
+            <li><a href="https://youtu.be/xoogmXjRm6Q" target="_blank" rel="noopener">30-second demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a></li>
+            <li><a href="{{ '/dpa/' | relative_url }}">Data Processing Agreement</a></li>
+            <li><a href="{{ '/terms/' | relative_url }}">End User Terms</a></li>
+            <li><a href="{{ '/refund/' | relative_url }}">Refund Policy</a></li>
+            <li><a href="{{ '/security/' | relative_url }}">Security</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:adel@spacereplica.space">adel@spacereplica.space</a></li>
+            <li><a href="{{ '/support/' | relative_url }}">Support &amp; help</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; {{ 'now' | date: '%Y' }} SpaceReplica. All rights reserved.</p>
+        <p>Paddle.com Market Limited is the Merchant of Record for paid purchases.</p>
+      </div>
+    </footer>
+  </body>
+</html>
