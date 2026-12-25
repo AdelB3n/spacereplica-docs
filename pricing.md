@@ -56,7 +56,7 @@ permalink: /pricing/
     <noscript><p role="status" style="margin:12px 0 0;font-size:13.5px;color:#5f6368;">Checkout requires JavaScript. Email {{ site.data.paddle.support_email }} to buy a plan.</p></noscript>
 
     <div class="callout callout-blue">
-      <strong>Buy from inside SpaceReplica so Paddle links the plan to your site.</strong> The app shows a <strong>site code</strong> (for example <code>sr_…</code>) and its <strong>Buy pages</strong> button opens this page with that code. Keep the code on checkout: Paddle attaches it to your subscription as <code>custom_data.spacereplica_site</code>, and activation in SpaceReplica checks that it matches your Confluence site. One paid subscription covers one Confluence site. If you already bought a plan for another site, use the Buy pages button inside the site you want to activate.
+      <strong>One paid subscription covers one Confluence site.</strong> For automatic linking, open SpaceReplica inside Confluence and click <strong>Buy pages</strong>: the app adds your site code (for example <code>sr_…</code>), Paddle stores it on the subscription as <code>custom_data.spacereplica_site</code>, and activation checks that it matches. You can also buy directly on this page — the first SpaceReplica site where you activate the plan with your Paddle receipt email claims the subscription and binds it to that site.
     </div>
 
     <div class="callout callout-blue">
@@ -160,9 +160,6 @@ permalink: /pricing/
     var params = new URLSearchParams(window.location.search);
     var siteCode = (params.get('site') || '').trim();
     var siteValid = /^sr_[a-z0-9]{24}$/.test(siteCode);
-    if (!siteValid && buyButtons.length > 0) {
-      setStatus('Open SpaceReplica inside Confluence and click Buy pages so your Confluence site code (sr_…) is included with checkout.');
-    }
     var supportEmail = '{{ site.data.paddle.support_email }}';
     try {
       if (window.Paddle) {
@@ -175,7 +172,7 @@ permalink: /pricing/
             if (event && event.name === 'checkout.completed') {
               setStatus('Purchase complete. Check your Paddle receipt email to activate the plan in SpaceReplica.');
             } else if (event && event.name === 'checkout.closed') {
-              setStatus(siteValid ? '' : 'Open SpaceReplica inside Confluence and click Buy pages so your Confluence site code is included with checkout.');
+              setStatus('');
             }
           }
         });
@@ -186,17 +183,16 @@ permalink: /pricing/
               setStatus('This plan is not available yet. Email ' + supportEmail + '.');
               return;
             }
-            if (!siteValid) {
-              setStatus('Open SpaceReplica inside Confluence and click Buy pages so your Confluence site code (sr_…) is included with checkout. Buying without it means activation cannot match your site.');
-              return;
-            }
             var planName = buttonEl.getAttribute('data-plan') || 'selected plan';
             var priceDisplay = buttonEl.getAttribute('data-price-display') || '';
             setStatus('Opening secure Paddle checkout for ' + planName + ' (' + priceDisplay + ')…');
-            Paddle.Checkout.open({
-              items: [{ priceId: priceId, quantity: 1 }],
-              customData: { spacereplica_site: siteCode }
-            });
+            var checkoutOptions = {
+              items: [{ priceId: priceId, quantity: 1 }]
+            };
+            if (siteValid) {
+              checkoutOptions.customData = { spacereplica_site: siteCode };
+            }
+            Paddle.Checkout.open(checkoutOptions);
           });
         });
       } else {
