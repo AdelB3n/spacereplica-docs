@@ -2,7 +2,7 @@ environment: production
 client_token: live_c4546fb47cae729acd57ff1f70b
 # Page-volume plans. Every paid plan includes the same features and has no
 # per-copy page ceiling; only the monthly copied-page allowance and price differ.
-# Set price_id from the matching Forge PADDLE_PRICE_ID_* env var once created in Paddle.
+# price_id values match production Forge PADDLE_PRICE_ID_PAGES_* / PADDLE_PRICE_ID_UNLIMITED.
 support_email: "adel@spacereplica.space"
 plans:
   - key: starter
@@ -12,7 +12,7 @@ plans:
     unlimited: false
     price_amount: "$99"
     price_display: "$99/year"
-    price_id: ""
+    price_id: "pri_01maqhq6a5kv93fwdysghmpmte"
   - key: growth
     name: "Growth"
     label: "2,000 copied pages / month"
@@ -20,7 +20,7 @@ plans:
     unlimited: false
     price_amount: "$299"
     price_display: "$299/year"
-    price_id: ""
+    price_id: "pri_01maqhq7z49d2wwp06myd8qj92"
   - key: scale
     name: "Scale"
     label: "5,000 copied pages / month"
@@ -28,7 +28,7 @@ plans:
     unlimited: false
     price_amount: "$699"
     price_display: "$699/year"
-    price_id: ""
+    price_id: "pri_01maqhqam2n1dwchgajz2mwzzn"
   - key: unlimited
     name: "Unlimited"
     label: "Unlimited fair use"
@@ -36,5 +36,5 @@ plans:
     unlimited: true
     price_amount: "$999"
     price_display: "$999/year"
-    price_id: ""
+    price_id: "pri_01maqhqcgk3ea5jztt1q4a3ypd"
 install_url: "https://developer.atlassian.com/console/install/4fc4dca0-d3ae-4446-a936-ac8f827abb6c?signature=AYABeCZRwKf3BtPcyyF1KexmUhcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbS8GSFNEeBLyfJ4A4qM71wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHeRNNg07S%2FkGyVYTQIBEIA7zlKptzqzN3qp8fjKa%2BKff5jld6vjp4VYl2JFy4hsnV%2B%2FRR7ipHkUICxBIaG82On5SSzILqR6wfXdzSQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgF3xi%2Fw%2BI5KkExzyXZAtpfVAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM2iLX%2FyW6DYlQ96QlAgEQgDvO8pcSgn1pLxqnuz1f3K6f0l1MADSybix5hyYKUTniY%2FKAPHEmgbDC9FoWQB7mgJfQ8PmYYNL0P%2FHmUgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQGoHLzsmGeJAjmSQsyEgwcAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwwZSgJWUCjdzvdadACARCAO%2Fq%2FsHk8YACOBtk3ac%2BRpA95mlCVbmlm66KeurL8dCo%2FXJ%2FWBnaFKwFsRjmBjszGgKAyUKSpOuoAH4X%2BAgAAAAAMAAAQAAAAAAAAAAAAAAAAAMuPp9BsXxGNsUMaC9HPjPz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI5abr55AKljCiLfVSzxP8GcevzvN98%2FAQ7YkZ7CQBmMrZddK6eJ2N%2FOKf4vPlarCkcG%2BE%2BiPsoDGxxZg5csjrVhnI%3D&product=confluence"
