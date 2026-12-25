@@ -28,6 +28,8 @@ Include the following non-sensitive details so we can investigate quickly:
 
 ## Common issues
 
+- **Choosing or changing your Pro site-size band:** Pro annual plans are priced by the total number of active user accounts on your Confluence Cloud site (including site administrators and guests with Confluence access; excluding app/bot and deactivated accounts). Select the matching band at checkout. To upgrade or downgrade, email adel@spacereplica.space with your site URL, current band and new total active user count — upgrades are handled through Paddle with proration where applicable, and downgrades take effect at the next renewal where supported. Sites with 501+ users can request an Enterprise quote from $1,999/year.
+- **Pro activation:** after purchase, activate Pro inside SpaceReplica with the email address from your Paddle receipt. If activation fails, contact support with your Paddle order or subscription ID (do not send payment-card details).
 - **Free trial used / trial limit:** each Confluence site gets one 25-page trial copy (including sites with 1–10 users). Retry a failed trial from **Recent jobs**; reinstalling the app does not reset it. Upgrade to Pro via the pricing page or contact support.
 - **Free preview limit:** each site gets 5 free previews in total; Pro includes unlimited previews.
 - **Monthly Pro limit reached:** each Pro site can copy 2,000 pages per UTC calendar month; the limit resets on the first day of the next month. Contact support if you need a higher limit.

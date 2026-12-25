@@ -18,7 +18,7 @@ permalink: /
       <div class="hero-meta">
         <span>25-page free trial</span>
         <span>5 free previews</span>
-        <span>Pro $99/year per site</span>
+        <span>Pro plans from $99/year per site</span>
       </div>
     </div>
 
@@ -160,8 +160,8 @@ permalink: /
   <div class="container">
     <div class="section-head">
       <span class="kicker">Simple pricing</span>
-      <h2>Try it free. Upgrade when you need more.</h2>
-      <p>Start with a 25-page trial copy and 5 free previews on your Confluence site. Pro gives you room to copy whole spaces.</p>
+      <h2>Try it free. Pro plans scale with your site.</h2>
+      <p>Start with a 25-page trial copy and 5 free previews on your Confluence site. Pro annual site licenses are priced by your Confluence site's total user count, with the same features and limits in every band.</p>
     </div>
     <div class="mini-plans">
       <article class="mini-plan">
@@ -174,11 +174,11 @@ permalink: /
       </article>
       <article class="mini-plan featured">
         <div class="mini-plan-top">
-          <h3>Pro — annual site license</h3>
-          <div class="price">$99<span>/year</span></div>
+          <h3>Pro — priced by site size</h3>
+          <div class="price">From $99<span>/year</span></div>
         </div>
-        <p>Up to 500 pages per copy, 2,000 pages per site per month and unlimited previews. One license per Confluence site.</p>
-        <a class="btn btn-primary" href="{{ '/pricing/' | relative_url }}">See Pro details</a>
+        <p>Annual site license for one Confluence site: $99/year for up to 25 users, $189 for 26–50, $349 for 51–100, $849 for 101–250 and $1,149 for 251–500; 501+ users from $1,999/year. Every band includes up to 500 pages per copy, 2,000 pages per site per month and unlimited previews.</p>
+        <a class="btn btn-primary" href="{{ '/pricing/' | relative_url }}">See all plan bands</a>
       </article>
     </div>
   </div>
@@ -236,7 +236,12 @@ permalink: /
   "url": "https://spacereplica.space/",
   "offers": [
     { "@type": "Offer", "name": "Free trial", "price": "0", "priceCurrency": "USD" },
-    { "@type": "Offer", "name": "Pro annual site license", "price": "99", "priceCurrency": "USD" }
+    { "@type": "Offer", "name": "SpaceReplica Pro — Up to 25 users (annual site license)", "price": "99", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Pro — 26–50 users (annual site license)", "price": "189", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Pro — 51–100 users (annual site license)", "price": "349", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Pro — 101–250 users (annual site license)", "price": "849", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Pro — 251–500 users (annual site license)", "price": "1149", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Enterprise — 501+ users (annual site license)", "price": "1999", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" }
   ]
 }
 </script>

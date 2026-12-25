@@ -6,7 +6,7 @@ permalink: /refund/
 
 # Refund Policy — SpaceReplica for Confluence
 
-**Effective date:** 2026-12-23
+**Effective date:** 2026-12-25
 
 SpaceReplica for Confluence paid licenses are sold by **Paddle.com Market Limited** as the reseller and Merchant of Record. Paddle processes payments, invoices and refunds; the [Paddle Buyer Terms](https://www.paddle.com/legal/buyer-terms) apply.
 
@@ -16,9 +16,10 @@ If you are not satisfied with your first Pro purchase, email **adel@spacereplica
 
 ## Renewals and cancellation
 
-- Pro is an annual subscription. You can cancel the renewal at any time using the subscription-management link in your Paddle receipt email or by contacting us before the renewal date.
+- Pro is an annual subscription for one Confluence site at the site-size band selected at checkout. It renews annually at the same band price unless cancelled or changed before renewal. You can cancel the renewal at any time using the subscription-management link in your Paddle receipt email or by contacting us before the renewal date.
 - Cancellation stops future renewals; it does not automatically refund a completed renewal. Refund requests for renewals are handled by Paddle under the Paddle Buyer Terms and applicable law.
 - If you cancel, your license remains active until the end of the paid period unless a refund is issued.
+- **Band changes:** if you move to a different site-size band, upgrades are handled through Paddle with proration where applicable; downgrades take effect at the next renewal where supported. The 14-day money-back guarantee applies to the first Pro purchase for a site; later band-upgrade charges and renewal charges are governed by the Paddle Buyer Terms and applicable law.
 
 ## Statutory rights
 
