@@ -1,46 +1,40 @@
 environment: production
 client_token: live_c4546fb47cae729acd57ff1f70b
-# Site-size bands share the same Pro features and limits; only the annual
-# site-license price changes with the Confluence site's total user count.
+# Page-volume plans. Every paid plan includes the same features and has no
+# per-copy page ceiling; only the monthly copied-page allowance and price differ.
+# Set price_id from the matching Forge PADDLE_PRICE_ID_* env var once created in Paddle.
+support_email: "adel@spacereplica.space"
 plans:
-  - key: pro25
-    label: "Up to 25 users"
-    min_users: 1
-    max_users: 25
+  - key: starter
+    name: "Starter"
+    label: "500 copied pages / month"
+    monthly_pages: 500
+    unlimited: false
     price_amount: "$99"
     price_display: "$99/year"
-    price_id: "pri_01maq4gytfwd5kwn1qq85n1mq8"
-  - key: pro50
-    label: "26–50 users"
-    min_users: 26
-    max_users: 50
-    price_amount: "$189"
-    price_display: "$189/year"
-    price_id: "pri_01maq4h06x8ss4mb4n2scgwh43"
-  - key: pro100
-    label: "51–100 users"
-    min_users: 51
-    max_users: 100
-    price_amount: "$349"
-    price_display: "$349/year"
-    price_id: "pri_01maq4h1s3463k1hrzp8tjchs4"
-  - key: pro250
-    label: "101–250 users"
-    min_users: 101
-    max_users: 250
-    price_amount: "$649"
-    price_display: "$649/year"
-    price_id: "pri_01maq4h3jeghfxntp4nbdfc5dx"
-  - key: pro500
-    label: "251–500 users"
-    min_users: 251
-    max_users: 500
-    price_amount: "$1,099"
-    price_display: "$1,099/year"
-    price_id: "pri_01maq4h542z21v2byrnn82m586"
-enterprise:
-  label: "501+ users"
-  min_users: 501
-  price_display: "from $1,999/year"
-  contact_email: "adel@spacereplica.space"
+    price_id: ""
+  - key: growth
+    name: "Growth"
+    label: "2,000 copied pages / month"
+    monthly_pages: 2000
+    unlimited: false
+    price_amount: "$299"
+    price_display: "$299/year"
+    price_id: ""
+  - key: scale
+    name: "Scale"
+    label: "5,000 copied pages / month"
+    monthly_pages: 5000
+    unlimited: false
+    price_amount: "$699"
+    price_display: "$699/year"
+    price_id: ""
+  - key: unlimited
+    name: "Unlimited"
+    label: "Unlimited fair use"
+    monthly_pages: null
+    unlimited: true
+    price_amount: "$999"
+    price_display: "$999/year"
+    price_id: ""
 install_url: "https://developer.atlassian.com/console/install/4fc4dca0-d3ae-4446-a936-ac8f827abb6c?signature=AYABeCZRwKf3BtPcyyF1KexmUhcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbS8GSFNEeBLyfJ4A4qM71wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHeRNNg07S%2FkGyVYTQIBEIA7zlKptzqzN3qp8fjKa%2BKff5jld6vjp4VYl2JFy4hsnV%2B%2FRR7ipHkUICxBIaG82On5SSzILqR6wfXdzSQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgF3xi%2Fw%2BI5KkExzyXZAtpfVAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM2iLX%2FyW6DYlQ96QlAgEQgDvO8pcSgn1pLxqnuz1f3K6f0l1MADSybix5hyYKUTniY%2FKAPHEmgbDC9FoWQB7mgJfQ8PmYYNL0P%2FHmUgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQGoHLzsmGeJAjmSQsyEgwcAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwwZSgJWUCjdzvdadACARCAO%2Fq%2FsHk8YACOBtk3ac%2BRpA95mlCVbmlm66KeurL8dCo%2FXJ%2FWBnaFKwFsRjmBjszGgKAyUKSpOuoAH4X%2BAgAAAAAMAAAQAAAAAAAAAAAAAAAAAMuPp9BsXxGNsUMaC9HPjPz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI5abr55AKljCiLfVSzxP8GcevzvN98%2FAQ7YkZ7CQBmMrZddK6eJ2N%2FOKf4vPlarCkcG%2BE%2BiPsoDGxxZg5csjrVhnI%3D&product=confluence"

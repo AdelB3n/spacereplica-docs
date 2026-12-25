@@ -18,7 +18,7 @@ permalink: /
       <div class="hero-meta">
         <span>25-page free trial</span>
         <span>5 free previews</span>
-        <span>Pro plans from $99/year per site</span>
+        <span>Page plans from $99/year per site</span>
       </div>
     </div>
 
@@ -160,8 +160,8 @@ permalink: /
   <div class="container">
     <div class="section-head">
       <span class="kicker">Simple pricing</span>
-      <h2>Try it free. Pro plans scale with your site.</h2>
-      <p>Start with a 25-page trial copy and 5 free previews on your Confluence site. Pro annual site licenses are priced by your Confluence site's total user count, with the same features and limits in every band.</p>
+      <h2>Try it free. Pay for the pages you copy.</h2>
+      <p>Start with a 25-page trial copy and 5 free previews on your Confluence site. Paid annual plans are based on copied pages per month — not company size — with no per-copy page ceiling and the same features in every plan.</p>
     </div>
     <div class="mini-plans">
       <article class="mini-plan">
@@ -175,23 +175,15 @@ permalink: /
       {% for plan in site.data.paddle.plans %}
       <article class="mini-plan">
         <div class="mini-plan-top">
-          <h3>Pro {{ plan.key | remove: 'pro' }}</h3>
+          <h3>{{ plan.name }}</h3>
           <div class="price">{{ plan.price_amount }}<span>/year</span></div>
         </div>
-        <p>For Confluence sites with {{ plan.min_users }}–{{ plan.max_users }} active users. Annual site license with all Pro features and limits.</p>
-        <a class="btn btn-outline" href="{{ '/pricing/' | relative_url }}#plan-{{ plan.key }}">View Pro {{ plan.key | remove: 'pro' }} details</a>
+        <p>{% if plan.unlimited %}Unlimited fair-use copied pages for one Confluence site.{% else %}Up to {{ plan.monthly_pages }} copied pages per UTC month for one Confluence site.{% endif %} No per-copy page ceiling.</p>
+        <a class="btn btn-outline" href="{{ '/pricing/' | relative_url }}#plan-{{ plan.key }}">View {{ plan.name }} details</a>
       </article>
       {% endfor %}
-      <article class="mini-plan enterprise">
-        <div class="mini-plan-top">
-          <h3>Enterprise</h3>
-          <div class="price">from $1,999<span>/year</span></div>
-        </div>
-        <p>For Confluence sites with {{ site.data.paddle.enterprise.label }}. All Pro features included; contact us for a quote and Paddle checkout.</p>
-        <a class="btn btn-outline" href="{{ '/pricing/' | relative_url }}#enterprise">See Enterprise details</a>
-      </article>
     </div>
-    <p class="mini-plans-note">Every Pro band includes the same features: up to 500 pages per copy, 2,000 copied pages per site per UTC month and unlimited previews. <a href="{{ '/pricing/' | relative_url }}">Compare plans in detail →</a></p>
+    <p class="mini-plans-note">Every paid plan includes the same features, unlimited previews and no per-copy page limit. Monthly copied-page allowances reset on the first day of each UTC month. <a href="{{ '/pricing/' | relative_url }}">Compare plans in detail →</a></p>
   </div>
 </section>
 
@@ -200,7 +192,7 @@ permalink: /
     <div class="section-head">
       <span class="kicker">Built on trust</span>
       <h2>Your content stays inside Atlassian Cloud.</h2>
-      <p>SpaceReplica runs on Atlassian Forge with your permissions. For paid licenses, the checkout email and Paddle subscription status are used only to verify Pro — no Confluence content is sent to Paddle.</p>
+      <p>SpaceReplica runs on Atlassian Forge with your permissions. For paid plans, the checkout email, subscription status and site code are used only to verify your plan — no Confluence content is sent to Paddle.</p>
     </div>
     <div class="trust-grid">
       <a class="trust-card" href="{{ '/security/' | relative_url }}">
@@ -247,12 +239,10 @@ permalink: /
   "url": "https://spacereplica.space/",
   "offers": [
     { "@type": "Offer", "name": "Free trial", "price": "0", "priceCurrency": "USD" },
-    { "@type": "Offer", "name": "SpaceReplica Pro — Up to 25 users (annual site license)", "price": "99", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
-    { "@type": "Offer", "name": "SpaceReplica Pro — 26–50 users (annual site license)", "price": "189", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
-    { "@type": "Offer", "name": "SpaceReplica Pro — 51–100 users (annual site license)", "price": "349", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
-    { "@type": "Offer", "name": "SpaceReplica Pro — 101–250 users (annual site license)", "price": "649", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
-    { "@type": "Offer", "name": "SpaceReplica Pro — 251–500 users (annual site license)", "price": "1099", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
-    { "@type": "Offer", "name": "SpaceReplica Enterprise — 501+ users (annual site license)", "price": "1999", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" }
+    { "@type": "Offer", "name": "SpaceReplica Starter — 500 copied pages per month (annual site plan)", "price": "99", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Growth — 2,000 copied pages per month (annual site plan)", "price": "299", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Scale — 5,000 copied pages per month (annual site plan)", "price": "699", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Unlimited — fair use (annual site plan)", "price": "999", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" }
   ]
 }
 </script>

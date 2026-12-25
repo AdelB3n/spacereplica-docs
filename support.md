@@ -28,11 +28,12 @@ Include the following non-sensitive details so we can investigate quickly:
 
 ## Common issues
 
-- **Choosing or changing your Pro site-size band:** Pro annual plans are priced by the total number of active user accounts on your Confluence Cloud site (including site administrators and guests with Confluence access; excluding app/bot and deactivated accounts). Select the matching band at checkout. To upgrade or downgrade, email adel@spacereplica.space with your site URL, current band and new total active user count — upgrades are handled through Paddle with proration where applicable, and downgrades take effect at the next renewal where supported. Sites with 501+ users can request an Enterprise quote from $1,999/year.
-- **Pro activation:** after purchase, activate Pro inside SpaceReplica with the email address from your Paddle receipt. If activation fails, contact support with your Paddle order or subscription ID (do not send payment-card details).
-- **Free trial used / trial limit:** each Confluence site gets one 25-page trial copy (including sites with 1–10 users). Retry a failed trial from **Recent jobs**; reinstalling the app does not reset it. Upgrade to Pro via the pricing page or contact support.
-- **Free preview limit:** each site gets 5 free previews in total; Pro includes unlimited previews.
-- **Monthly Pro limit reached:** each Pro site can copy 2,000 pages per UTC calendar month; the limit resets on the first day of the next month. Contact support if you need a higher limit.
+- **Choosing or changing your paid plan:** annual plans are based on copied pages per UTC month, not company size or user count: **Starter** $99/year (500 pages), **Growth** $299/year (2,000 pages), **Scale** $699/year (5,000 pages), and **Unlimited** $999/year (fair use, no hard monthly ceiling). There is no per-copy page limit. To change plans, email adel@spacereplica.space with your site URL and current plan — upgrades are handled through Paddle with proration where applicable, and downgrades take effect at the next renewal where supported.
+- **Site code and checkout:** open SpaceReplica inside Confluence and click **Buy pages** so the pricing page receives this site's code (`sr_…`) and Paddle checkout attaches it as `customData.spacereplica_site`. One subscription covers one Confluence site. If you bought without the site code or for another site, activation will refuse the subscription; contact support with your Paddle order/subscription ID to fix it.
+- **Paid plan activation:** after purchase, activate the plan inside SpaceReplica with the email address from your Paddle receipt. If activation fails, contact support with your Paddle order or subscription ID (do not send payment-card details).
+- **Free trial used / trial limit:** each Confluence site gets one 25-page trial copy. Retry a failed trial from **Recent jobs**; reinstalling the app does not reset it. Choose a paid plan via the **Buy pages** button or contact support.
+- **Free preview limit:** each site gets 5 free previews in total; paid plans include unlimited previews.
+- **Monthly plan limit reached:** Starter, Growth and Scale allow 500, 2,000 or 5,000 copied pages per UTC calendar month respectively; the allowance resets on the first day of the next month. Unlimited has no hard monthly ceiling (fair use). Change plan or contact support if you need a higher allowance.
 - **Paused / usage check unavailable:** trials or copies may be temporarily paused, or the usage check may be unavailable; try again shortly or contact support.
 - **Copy failed partway through:** open the job report in the app; use **Retry failed** to resume from the saved checkpoint without duplicating created pages.
 - **Attachment skipped:** attachments over 25 MB are skipped and listed in the report (`ATTACHMENT_TOO_LARGE`). Copy larger attachments manually in Confluence.
@@ -41,7 +42,7 @@ Include the following non-sensitive details so we can investigate quickly:
 
 ## Product documentation and policies
 
-- [Pricing and Pro license](../pricing/)
+- [Pricing and paid plans](../pricing/)
 - [Refund Policy](../refund/)
 - [Product documentation](../docs/)
 - [Privacy Policy](../privacy/)
