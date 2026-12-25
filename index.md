@@ -177,7 +177,7 @@ permalink: /
           <h3>Pro — priced by site size</h3>
           <div class="price">From $99<span>/year</span></div>
         </div>
-        <p>Annual site license for one Confluence site: $99/year for up to 25 users, $189 for 26–50, $349 for 51–100, $849 for 101–250 and $1,149 for 251–500; 501+ users from $1,999/year. Every band includes up to 500 pages per copy, 2,000 pages per site per month and unlimited previews.</p>
+        <p>Annual site license for one Confluence site: $99/year for up to 25 users, $189 for 26–50, $349 for 51–100, $649 for 101–250 and $1,099 for 251–500; 501+ users from $1,999/year. Every band includes up to 500 pages per copy, 2,000 pages per site per month and unlimited previews.</p>
         <a class="btn btn-primary" href="{{ '/pricing/' | relative_url }}">See all plan bands</a>
       </article>
     </div>
@@ -239,8 +239,8 @@ permalink: /
     { "@type": "Offer", "name": "SpaceReplica Pro — Up to 25 users (annual site license)", "price": "99", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
     { "@type": "Offer", "name": "SpaceReplica Pro — 26–50 users (annual site license)", "price": "189", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
     { "@type": "Offer", "name": "SpaceReplica Pro — 51–100 users (annual site license)", "price": "349", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
-    { "@type": "Offer", "name": "SpaceReplica Pro — 101–250 users (annual site license)", "price": "849", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
-    { "@type": "Offer", "name": "SpaceReplica Pro — 251–500 users (annual site license)", "price": "1149", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Pro — 101–250 users (annual site license)", "price": "649", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
+    { "@type": "Offer", "name": "SpaceReplica Pro — 251–500 users (annual site license)", "price": "1099", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" },
     { "@type": "Offer", "name": "SpaceReplica Enterprise — 501+ users (annual site license)", "price": "1999", "priceCurrency": "USD", "url": "https://spacereplica.space/pricing/" }
   ]
 }
