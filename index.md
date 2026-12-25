@@ -172,15 +172,26 @@ permalink: /
         <p>One 25-page trial copy and 5 free previews per Confluence site. No credit card needed to install.</p>
         <a class="btn btn-outline" href="{{ site.data.paddle.install_url | escape }}">Install free trial</a>
       </article>
-      <article class="mini-plan featured">
+      {% for plan in site.data.paddle.plans %}
+      <article class="mini-plan">
         <div class="mini-plan-top">
-          <h3>Pro — priced by site size</h3>
-          <div class="price">From $99<span>/year</span></div>
+          <h3>Pro {{ plan.key | remove: 'pro' }}</h3>
+          <div class="price">{{ plan.price_amount }}<span>/year</span></div>
         </div>
-        <p>Annual site license for one Confluence site: $99/year for up to 25 users, $189 for 26–50, $349 for 51–100, $649 for 101–250 and $1,099 for 251–500; 501+ users from $1,999/year. Every band includes up to 500 pages per copy, 2,000 pages per site per month and unlimited previews.</p>
-        <a class="btn btn-primary" href="{{ '/pricing/' | relative_url }}">See all plan bands</a>
+        <p>For Confluence sites with {{ plan.min_users }}–{{ plan.max_users }} active users. Annual site license with all Pro features and limits.</p>
+        <a class="btn btn-outline" href="{{ '/pricing/' | relative_url }}#plan-{{ plan.key }}">View Pro {{ plan.key | remove: 'pro' }} details</a>
+      </article>
+      {% endfor %}
+      <article class="mini-plan enterprise">
+        <div class="mini-plan-top">
+          <h3>Enterprise</h3>
+          <div class="price">from $1,999<span>/year</span></div>
+        </div>
+        <p>For Confluence sites with {{ site.data.paddle.enterprise.label }}. All Pro features included; contact us for a quote and Paddle checkout.</p>
+        <a class="btn btn-outline" href="{{ '/pricing/' | relative_url }}#enterprise">See Enterprise details</a>
       </article>
     </div>
+    <p class="mini-plans-note">Every Pro band includes the same features: up to 500 pages per copy, 2,000 copied pages per site per UTC month and unlimited previews. <a href="{{ '/pricing/' | relative_url }}">Compare plans in detail →</a></p>
   </div>
 </section>
 

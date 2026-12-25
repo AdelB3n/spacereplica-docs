@@ -29,34 +29,37 @@ permalink: /pricing/
         <a class="btn btn-outline btn-lg btn-block" href="{{ site.data.paddle.install_url | escape }}">Install free trial</a>
       </article>
 
-      {% assign default_plan = site.data.paddle.plans.first %}
-      <article class="plan-card featured">
-        <span class="plan-badge">Pro</span>
-        <span class="plan-name">Pro — annual site license</span>
-        <div class="plan-price" id="plan-price" aria-live="polite">{{ default_plan.price_amount }}<span>/year per Confluence site</span></div>
-        <p class="plan-desc" id="plan-desc">Selected band: <strong id="plan-band">{{ default_plan.label }}</strong>. All Pro features included in every band. Applicable taxes are calculated at checkout by Paddle.</p>
-
-        <div class="plan-select-wrap">
-          <label class="plan-select-label" for="plan-select">Confluence site users</label>
-          <select id="plan-select" class="plan-select" aria-describedby="plan-select-help">
-            {% for plan in site.data.paddle.plans %}
-            <option value="{{ plan.price_id | escape }}" data-band="{{ plan.label | escape }}" data-price-amount="{{ plan.price_amount | escape }}" data-price-display="{{ plan.price_display | escape }}"{% if forloop.first %} selected{% endif %}>{{ plan.label }} — {{ plan.price_display }}</option>
-            {% endfor %}
-          </select>
-          <p class="plan-select-help" id="plan-select-help">Count all active user accounts on your Confluence Cloud site — including site admins and guests with Confluence access, excluding app/bot accounts and deactivated accounts — and select the matching band. SpaceReplica does not read your user list; accurate selection is required.</p>
-        </div>
-
+      {% for plan in site.data.paddle.plans %}
+      <article class="plan-card pro-card" id="plan-{{ plan.key }}">
+        <span class="plan-name">Pro {{ plan.key | remove: 'pro' }} — {{ plan.label }}</span>
+        <div class="plan-price">{{ plan.price_amount }}<span>/year per Confluence site</span></div>
+        <p class="plan-desc">Annual site license for Confluence sites with {{ plan.min_users }}–{{ plan.max_users }} active users. Applicable taxes are calculated at checkout by Paddle.</p>
         <ul class="check-list">
-          <li>Copy up to <strong>500 pages per copy</strong></li>
-          <li><strong>2,000 copied pages per site per calendar month (UTC)</strong></li>
-          <li>Unlimited previews</li>
-          <li>Pages, folders, blogs, footer comments, links, labels, attachments, restrictions, templates, exports, report delivery and undo</li>
+          <li>Up to <strong>500 pages per copy</strong></li>
+          <li><strong>2,000 copied pages per site per UTC month</strong></li>
+          <li>Unlimited previews and all Pro features</li>
         </ul>
-        <button id="paddle-buy" class="btn btn-primary btn-lg btn-block" type="button">Buy Pro — {{ default_plan.price_display }}</button>
-        <p id="paddle-status" role="status" aria-live="polite" style="margin:12px 0 0;font-size:13.5px;color:#5f6368;"></p>
-        <noscript><p role="status" style="margin:12px 0 0;font-size:13.5px;color:#5f6368;">Checkout requires JavaScript. Email adel@spacereplica.space to buy a Pro plan.</p></noscript>
+        <button class="btn btn-primary btn-lg btn-block plan-buy" type="button" data-paddle-price-id="{{ plan.price_id | escape }}" data-band="{{ plan.label | escape }}" data-price-display="{{ plan.price_display | escape }}">Buy Pro {{ plan.key | remove: 'pro' }} — {{ plan.price_display }}</button>
+      </article>
+      {% endfor %}
+
+      <article class="plan-card enterprise-card" id="enterprise">
+        <div>
+          <span class="plan-name">Enterprise</span>
+          <div class="plan-price">{{ site.data.paddle.enterprise.price_display }}</div>
+          <p class="plan-desc">For Confluence sites with {{ site.data.paddle.enterprise.label }}. All Pro features included; limits and annual quote confirmed in writing.</p>
+        </div>
+        <ul class="check-list">
+          <li>All Pro features and limits</li>
+          <li>Custom quote and Paddle checkout</li>
+          <li>Direct support from the vendor</li>
+        </ul>
+        <a class="btn btn-outline btn-lg" href="mailto:{{ site.data.paddle.enterprise.contact_email }}?subject=SpaceReplica%20Enterprise%20(501%2B%20users)">Contact us for a quote</a>
       </article>
     </div>
+    <p class="plan-select-help plan-grid-help">Count all active user accounts on your Confluence Cloud site — including site admins and guests with Confluence access, excluding app/bot accounts and deactivated accounts — and choose the matching band. SpaceReplica does not read your user list; accurate selection is required.</p>
+    <p id="paddle-status" role="status" aria-live="polite" style="margin:12px 0 0;font-size:13.5px;color:#5f6368;"></p>
+    <noscript><p role="status" style="margin:12px 0 0;font-size:13.5px;color:#5f6368;">Checkout requires JavaScript. Email adel@spacereplica.space to buy a Pro plan.</p></noscript>
 
     <div class="callout callout-blue">
       <strong>More than 500 users?</strong> Enterprise annual site licenses start at <strong>{{ site.data.paddle.enterprise.price_display }}</strong>. Email <a href="mailto:{{ site.data.paddle.enterprise.contact_email }}?subject=SpaceReplica%20Enterprise%20(501%2B%20users)">{{ site.data.paddle.enterprise.contact_email }}</a> with your Confluence site URL and total active user count for a quote and Paddle checkout. All Pro features are included; standard app limits apply unless agreed separately in writing.
@@ -162,35 +165,10 @@ permalink: /pricing/
 <script>
   (function () {
     var statusEl = document.getElementById('paddle-status');
-    var buttonEl = document.getElementById('paddle-buy');
-    var selectEl = document.getElementById('plan-select');
-    var priceEl = document.getElementById('plan-price');
-    var bandEl = document.getElementById('plan-band');
-    var selectedOption = function () {
-      return selectEl && selectEl.options[selectEl.selectedIndex];
+    var buyButtons = Array.prototype.slice.call(document.querySelectorAll('[data-paddle-price-id]'));
+    var setStatus = function (message) {
+      if (statusEl) statusEl.textContent = message;
     };
-    var updatePlanDisplay = function () {
-      var option = selectedOption();
-      if (!option) return;
-      var band = option.getAttribute('data-band') || option.textContent;
-      var priceAmount = option.getAttribute('data-price-amount') || '';
-      var priceDisplay = option.getAttribute('data-price-display') || '';
-      if (priceEl) {
-        priceEl.textContent = priceAmount;
-        var suffix = document.createElement('span');
-        suffix.textContent = '/year per Confluence site';
-        priceEl.appendChild(suffix);
-      }
-      if (bandEl) bandEl.textContent = band;
-      if (buttonEl) buttonEl.textContent = 'Buy Pro — ' + priceDisplay;
-    };
-    if (selectEl) {
-      selectEl.addEventListener('change', function () {
-        updatePlanDisplay();
-        if (statusEl) statusEl.textContent = '';
-      });
-      updatePlanDisplay();
-    }
     try {
       if (window.Paddle) {
         {% if site.data.paddle.environment == 'sandbox' %}
@@ -200,30 +178,33 @@ permalink: /pricing/
           token: '{{ site.data.paddle.client_token }}',
           eventCallback: function (event) {
             if (event && event.name === 'checkout.completed') {
-              statusEl.textContent = 'Purchase complete. Check your Paddle receipt email to activate Pro in SpaceReplica.';
+              setStatus('Purchase complete. Check your Paddle receipt email to activate Pro in SpaceReplica.');
             } else if (event && event.name === 'checkout.closed') {
-              statusEl.textContent = '';
+              setStatus('');
             }
           }
         });
-        buttonEl.addEventListener('click', function () {
-          var option = selectedOption();
-          if (!option || !option.value) {
-            statusEl.textContent = 'Select a Pro plan band to continue.';
-            return;
-          }
-          var band = option.getAttribute('data-band') || 'selected band';
-          var priceDisplay = option.getAttribute('data-price-display') || '';
-          statusEl.textContent = 'Opening secure Paddle checkout for ' + band + ' (' + priceDisplay + ')…';
-          Paddle.Checkout.open({
-            items: [{ priceId: option.value, quantity: 1 }]
+        buyButtons.forEach(function (buttonEl) {
+          buttonEl.addEventListener('click', function () {
+            var priceId = buttonEl.getAttribute('data-paddle-price-id');
+            if (!priceId) {
+              setStatus('This plan is unavailable. Email adel@spacereplica.space.');
+              return;
+            }
+            var band = buttonEl.getAttribute('data-band') || 'selected band';
+            var priceDisplay = buttonEl.getAttribute('data-price-display') || '';
+            setStatus('Opening secure Paddle checkout for ' + band + ' (' + priceDisplay + ')…');
+            Paddle.Checkout.open({
+              items: [{ priceId: priceId, quantity: 1 }]
+            });
           });
         });
       } else {
-        statusEl.textContent = 'Checkout failed to load. Email adel@spacereplica.space.';
+        setStatus('Checkout failed to load. Email adel@spacereplica.space.');
+        buyButtons.forEach(function (buttonEl) { buttonEl.disabled = true; });
       }
     } catch (e) {
-      statusEl.textContent = 'Checkout failed to load. Email adel@spacereplica.space.';
+      setStatus('Checkout failed to load. Email adel@spacereplica.space.');
     }
   })();
 </script>
