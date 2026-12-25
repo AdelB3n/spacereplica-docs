@@ -758,6 +758,7 @@ button, input, select { font-family: inherit; }
   gap: 18px;
 }
 .install-box p { margin: 0; color: var(--muted); max-width: 650px; font-size: 0.94rem; }
+.install-box .btn { white-space: normal; max-width: 100%; }
 
 /* ---------- Docs & legal content ---------- */
 .site-main { min-height: 55vh; }
@@ -990,6 +991,8 @@ button, input, select { font-family: inherit; }
   .footer-grid { grid-template-columns: 1fr; }
   .cta-actions { width: 100%; }
   .cta-actions .btn { width: 100%; }
+  .install-box { padding: 20px; }
+  .install-box .btn { width: 100%; }
   .mock-stats { grid-template-columns: 1fr 1fr; }
   .mock-stats div:last-child { grid-column: 1 / -1; }
 }
