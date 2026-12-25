@@ -28,7 +28,7 @@ SpaceReplica is a Forge app. It runs as the user who starts the copy, uses Forge
 
 ## 3. Install and open
 
-1. Install SpaceReplica using the Forge installation link for your Confluence site (the site admin approves the app's permissions). The link is available from the [Pricing](/pricing/) page or support if you do not have it.
+1. Install SpaceReplica using the Install button on the [Pricing](/pricing/#install) page (the site admin approves the app's permissions). Contact [support](/support/) if the link is unavailable.
 2. In Confluence, open **Apps → SpaceReplica** (global page route `/wiki/apps/space-replica`).
 3. The home screen shows **New space copy**, **Refresh**, and your job history for the last 30 days.
 

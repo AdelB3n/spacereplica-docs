@@ -29,6 +29,7 @@ One Pro license covers one Confluence site. No per-user pricing. Applicable taxe
 - **When a limit is reached:** the app shows a clear message with links to upgrade to Pro or contact support. The app may also temporarily pause trials or copies for maintenance; in that case it shows a notice instead of starting work.
 
 <div style="margin:1.5rem 0;">
+  <a class="btn" href="{{ site.data.paddle.install_url }}" style="font-size:1.1rem;padding:0.7rem 1.4rem;margin-right:0.5rem;">Install free trial</a>
   <button id="paddle-buy" class="btn btn-primary" type="button" style="font-size:1.1rem;padding:0.7rem 1.4rem;">Buy Pro — $99/year</button>
   <p id="paddle-status" role="status" style="margin-top:0.75rem;"></p>
 </div>
@@ -65,7 +66,9 @@ After purchase, activate Pro inside SpaceReplica using the **email address from 
 
 ## Install
 
-SpaceReplica for Confluence is installed on Confluence Cloud through its Forge installation link. See [documentation](/docs/) or contact support for installation help.
+<a class="btn btn-primary" href="{{ site.data.paddle.install_url }}">Install SpaceReplica for Confluence</a>
+
+SpaceReplica for Confluence is installed on Confluence Cloud through its Forge installation link (site admin approval required). After installing, open **Apps → SpaceReplica** or follow [documentation](/docs/).
 
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
